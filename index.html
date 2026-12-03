@@ -143,6 +143,32 @@
     font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
   footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
   a{color:var(--c1)}
+
+  /* ---- interactive biomechanics ---- */
+  .lab{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:10px}
+  .lab h3{margin:0 0 3px;font-size:15.5px}
+  .lab .hint{font-size:12px;color:var(--mute);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+  .lab .hint svg{width:13px;height:13px;stroke:var(--c4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .scrub{width:100%;height:190px;display:block;touch-action:none;cursor:ew-resize}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .gauge{font:700 9px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+  .gauge b{display:block;font-size:15px;letter-spacing:0;color:var(--ink);margin:3px 0 5px}
+  .gbar{height:7px;background:#efe3d4;overflow:hidden}
+  .gbar i{display:block;height:100%;width:0%;background:var(--c1)}
+  .gbar.j i{background:var(--c4)}
+  .verdict{margin-top:10px;font-size:13px;padding:9px 10px;background:#f4ece1;color:var(--ink)}
+  .verdict.ok{background:#e9f5ee}
+
+  .strip{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .scene{flex:0 0 78%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);padding:12px}
+  .scene h4{margin:0 0 2px;font-size:14px}
+  .scene .cap{margin:7px 0 0;font-size:12px;color:var(--mute);line-height:1.4}
+  .scene svg{width:100%;height:132px;display:block;touch-action:manipulation}
+  .pager{display:flex;justify-content:center;gap:5px;margin-top:6px}
+  .pager i{width:5px;height:5px;background:var(--line);display:block;transition:all .3s ease}
+  .pager i.on{background:var(--c1);width:16px}
 </style>
 </head>
 <body>
@@ -205,6 +231,123 @@
 
   <h2>Badges</h2>
   <div class="badges" id="badges"></div>
+
+  <h2>Feel the mechanics</h2>
+
+  <div class="lab">
+    <h3>Set the angle</h3>
+    <p class="hint">
+      <svg viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+      Drag left and right on the leg. The knee bends as you drag.
+    </p>
+    <svg class="scrub" id="scrub" viewBox="0 0 300 200" tabindex="0" role="slider"
+         aria-label="Knee flexion angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="45">
+      <line x1="16" y1="176" x2="284" y2="176" stroke="#e8dbcb" stroke-width="2"/>
+      <circle cx="150" cy="26" r="10" fill="#241f1a"/>
+      <text x="186" y="24" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#7d7267">hip</text>
+      <line x1="150" y1="26" x2="150" y2="96" stroke="#241f1a" stroke-width="12" stroke-linecap="round"/>
+      <g id="shinG">
+        <line x1="150" y1="96" x2="150" y2="168" stroke="#241f1a" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="150" cy="168" r="8" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/>
+      </g>
+      <circle cx="150" cy="96" r="13" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/>
+      <circle id="padDot" cx="136" cy="112" r="10" fill="#2f7d5f"/>
+      <path id="arcPath" d="" stroke="#e0562d" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <text id="angLabel" x="196" y="104" font-size="15" font-family="ui-monospace,Menlo,monospace" fill="#e0562d">45&#176;</text>
+      <text x="20" y="194" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#7d7267">less bend</text>
+      <text x="240" y="194" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#7d7267">more bend</text>
+    </svg>
+    <div class="readout">
+      <div class="gauge">Joint force<b id="jfOut">3.0 &#215; BW</b><div class="gbar j"><i id="jfBar"></i></div></div>
+      <div class="gauge">Pad pressure<b id="ppOut">35 %</b><div class="gbar"><i id="ppBar"></i></div></div>
+    </div>
+    <div class="verdict ok" id="verdict">45 degrees. Joint force is high and pad pressure is low. That is the target.</div>
+  </div>
+
+  <div class="strip" id="strip">
+    <div class="scene" data-anim="wallsit">
+      <h4>Wall sit</h4>
+      <svg viewBox="0 0 260 132">
+        <line x1="32" y1="14" x2="32" y2="118" stroke="#241f1a" stroke-width="4"/>
+        <line x1="32" y1="118" x2="232" y2="118" stroke="#e8dbcb" stroke-width="2"/>
+        <g id="wsBody">
+          <circle cx="50" cy="38" r="8" fill="#241f1a"/>
+          <line x1="56" y1="44" x2="56" y2="84" stroke="#241f1a" stroke-width="9" stroke-linecap="round"/>
+          <line x1="56" y1="84" x2="104" y2="84" stroke="#241f1a" stroke-width="8" stroke-linecap="round"/>
+          <line x1="104" y1="84" x2="104" y2="118" stroke="#241f1a" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <path id="wsArc" d="" stroke="#2f7d5f" stroke-width="3" fill="none"/>
+        <text id="wsTxt" x="120" y="60" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#2f7d5f" opacity="0">45&#176; / 2 to 3 BW</text>
+      </svg>
+      <p class="cap">Slide down to 45. The knee loads, the pad stays clear.</p>
+    </div>
+
+    <div class="scene" data-anim="slr">
+      <h4>Straight-leg raise</h4>
+      <svg viewBox="0 0 260 132">
+        <line x1="20" y1="112" x2="240" y2="112" stroke="#e8dbcb" stroke-width="2"/>
+        <g id="slrLeg">
+          <line x1="60" y1="112" x2="158" y2="112" stroke="#241f1a" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="158" cy="112" r="7" fill="#e0562d"/>
+        </g>
+        <circle cx="60" cy="112" r="10" fill="#241f1a"/>
+        <g id="slrArrow" opacity="0">
+          <line x1="108" y1="96" x2="108" y2="72" stroke="#4a6fd4" stroke-width="2.5"/>
+          <path d="M108 68l-5 8h10z" fill="#4a6fd4"/>
+          <text x="118" y="78" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#4a6fd4">1/6 BW</text>
+        </g>
+      </svg>
+      <p class="cap">Knee straight, no movement. Only the weight of the leg.</p>
+    </div>
+
+    <div class="scene" data-anim="hip">
+      <h4>The hip steers the knee</h4>
+      <svg viewBox="0 0 260 132">
+        <path id="qWedge" d="" fill="#e0562d" opacity="0"/>
+        <circle cx="126" cy="22" r="9" fill="#241f1a"/>
+        <line id="femurL" x1="126" y1="28" x2="126" y2="88" stroke="#241f1a" stroke-width="11" stroke-linecap="round"/>
+        <line x1="126" y1="28" x2="126" y2="88" stroke="#e8dbcb" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="126" cy="88" r="11" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/>
+        <line x1="126" y1="88" x2="126" y2="120" stroke="#241f1a" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+        <text id="qTxt" x="170" y="52" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#e0562d" opacity="0">Q-angle opens</text>
+      </svg>
+      <p class="cap">The femur rolls inward. The kneecap gets pulled out.</p>
+    </div>
+
+    <div class="scene" data-anim="glide">
+      <h4>Glide restores travel</h4>
+      <svg viewBox="0 0 260 132">
+        <rect x="56" y="26" width="48" height="26" fill="#f6ece0" stroke="#241f1a" stroke-width="2"/>
+        <rect id="padR" x="56" y="52" width="48" height="16" fill="#e0562d"/>
+        <rect x="92" y="70" width="26" height="48" fill="#f6ece0" stroke="#241f1a" stroke-width="2"/>
+        <g id="patG"><circle cx="104" cy="30" r="9" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/></g>
+        <line x1="180" y1="44" x2="180" y2="114" stroke="#e8dbcb" stroke-width="2"/>
+        <line id="travel" x1="180" y1="84" x2="180" y2="106" stroke="#4a6fd4" stroke-width="6" stroke-linecap="round"/>
+        <text x="190" y="88" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#4a6fd4">travel</text>
+        <text id="glideLbl" x="56" y="20" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#e0562d">thick pad</text>
+      </svg>
+      <p class="cap">Tap the picture. Thick pad, less travel.</p>
+    </div>
+
+    <div class="scene" data-anim="strap">
+      <h4>Band, not sleeve</h4>
+      <svg viewBox="0 0 260 132">
+        <line x1="76" y1="20" x2="76" y2="112" stroke="#241f1a" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="76" cy="116" r="7" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/>
+        <rect id="bandR" x="60" y="86" width="32" height="10" fill="#e0562d"/>
+        <circle id="padS" cx="88" cy="70" r="11" fill="#2f7d5f"/>
+        <g id="slevRing" opacity="0">
+          <ellipse cx="88" cy="70" rx="26" ry="15" fill="none" stroke="#d94f7a" stroke-width="2.5" stroke-dasharray="3 3"/>
+          <text x="122" y="66" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#d94f7a">sleeve presses pad</text>
+        </g>
+        <g id="bandNote">
+          <text x="100" y="94" font-size="8" font-family="ui-monospace,Menlo,monospace" fill="#2f7d5f">band pulls tendon</text>
+        </g>
+      </svg>
+      <p class="cap">Tap the picture. The band moves the tendon line.</p>
+    </div>
+  </div>
+  <div class="pager" id="pager"></div>
 
   <h2>Why this works</h2>
   <details>
@@ -573,6 +716,184 @@
   document.getElementById('painPlus').addEventListener('click',function(){
     pain=isNaN(pain)?0:Math.min(10,pain+1);localStorage.setItem(painKey,pain);paintPain();
   });
+
+  /* ============ angle scrubber ============ */
+  var KP=[[0,1.0,100],[20,1.8,85],[45,3.0,35],[60,3.6,25],[90,5.2,55]];
+  var scrub=document.getElementById('scrub'), shinG=document.getElementById('shinG'),
+      padDot=document.getElementById('padDot'), arcPath=document.getElementById('arcPath'),
+      angLabel=document.getElementById('angLabel'), jfOut=document.getElementById('jfOut'),
+      ppOut=document.getElementById('ppOut'), jfBar=document.getElementById('jfBar'),
+      ppBar=document.getElementById('ppBar'), verdict=document.getElementById('verdict');
+  var dragging=false, angle=45;
+
+  function interp(a,idx){
+    for(var i=0;i<KP.length-1;i++){
+      if(a>=KP[i][0] && a<=KP[i+1][0]){
+        var t=(a-KP[i][0])/(KP[i+1][0]-KP[i][0]);
+        return KP[i][idx]+(KP[i+1][idx]-KP[i][idx])*t;
+      }
+    }
+    return KP[KP.length-1][idx];
+  }
+  function arcFor(a){
+    var pts=[],k=0;
+    for(var t=0;t<=a;t+=Math.max(2,a/22)){
+      var rad=t*Math.PI/180;
+      pts.push((150+Math.sin(rad)*62).toFixed(1)+' '+(96+Math.cos(rad)*62).toFixed(1));
+      k++;
+    }
+    var rad2=a*Math.PI/180;
+    pts.push((150+Math.sin(rad2)*62).toFixed(1)+' '+(96+Math.cos(rad2)*62).toFixed(1));
+    return 'M '+pts.join(' L ');
+  }
+  function draw(){
+    shinG.setAttribute('transform','rotate('+(-angle)+' 150 96)');
+    angLabel.textContent=Math.round(angle)+'\u00b0';
+    scrub.setAttribute('aria-valuenow',Math.round(angle));
+    var jf=interp(angle,1), pp=interp(angle,2);
+    jfOut.innerHTML=jf.toFixed(1)+' &times; BW';
+    ppOut.textContent=Math.round(pp)+' %';
+    jfBar.style.width=Math.min(100,(jf/5.4)*100)+'%';
+    ppBar.style.width=pp+'%';
+    arcPath.setAttribute('d',angle<3?'':arcFor(angle));
+    var k=pp/100;
+    padDot.setAttribute('fill', k>.6?'#e0562d':(k>.45?'#f2a83b':'#2f7d5f'));
+    padDot.setAttribute('r', 7+5*k);
+    padDot.setAttribute('cx', 136+3*k);
+    padDot.setAttribute('cy', 112+2*k);
+    if(angle<15){
+      verdict.className='verdict';
+      verdict.textContent='Almost straight. Pad pressure is at its highest here. Never hold this.';
+    } else if(angle<40){
+      verdict.className='verdict';
+      verdict.textContent='Still too straight for a long hold. Bend more.';
+    } else if(angle<=62){
+      verdict.className='verdict ok';
+      verdict.textContent=Math.round(angle)+' degrees. Joint force is high and pad pressure is low. That is the target.';
+    } else {
+      verdict.className='verdict';
+      verdict.textContent='Deep bend. The kneecap is compressed and pad pressure climbs again. Stop here.';
+    }
+  }
+  function setFromX(clientX){
+    var r=scrub.getBoundingClientRect();
+    var t=(clientX-r.left)/r.width;
+    t=Math.max(0,Math.min(1,t));
+    angle=Math.round(t*90);
+    draw();
+  }
+  scrub.addEventListener('pointerdown',function(e){
+    dragging=true;
+    if(scrub.setPointerCapture) scrub.setPointerCapture(e.pointerId);
+    setFromX(e.clientX);
+  });
+  scrub.addEventListener('pointermove',function(e){ if(dragging) setFromX(e.clientX); });
+  scrub.addEventListener('pointerup',function(){ dragging=false; });
+  scrub.addEventListener('pointercancel',function(){ dragging=false; });
+  scrub.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ angle=Math.max(0,angle-5); draw(); e.preventDefault(); }
+    if(e.key==='ArrowRight'||e.key==='ArrowUp'){ angle=Math.min(90,angle+5); draw(); e.preventDefault(); }
+  });
+  draw();
+
+  /* ============ animated scenes ============ */
+  var scenes=document.querySelectorAll('.scene');
+  var pager=document.getElementById('pager'), strip=document.getElementById('strip');
+  Array.prototype.forEach.call(scenes,function(_,i){
+    var dot=document.createElement('i');
+    if(i===0) dot.className='on';
+    pager.appendChild(dot);
+  });
+  strip.addEventListener('scroll',function(){
+    var w=strip.clientWidth*0.78, idx=Math.round(strip.scrollLeft/Math.max(w,1));
+    Array.prototype.forEach.call(pager.children,function(c,i){ c.className=(i===idx)?'on':''; });
+  },{passive:true});
+
+  var glideThick=true, sleeveOn=false;
+
+  function paintGlide(){
+    var pad=document.getElementById('padR'), travel=document.getElementById('travel'),
+        pat=document.getElementById('patG'), lbl=document.getElementById('glideLbl');
+    if(glideThick){
+      pad.setAttribute('height','16'); pad.setAttribute('y','52'); pad.setAttribute('fill','#e0562d');
+      travel.setAttribute('y2','106'); lbl.textContent='thick pad'; lbl.setAttribute('fill','#e0562d');
+      pat.setAttribute('transform','translate(0,0)');
+    } else {
+      pad.setAttribute('height','7'); pad.setAttribute('y','61'); pad.setAttribute('fill','#2f7d5f');
+      travel.setAttribute('y2','70'); lbl.textContent='glide restored'; lbl.setAttribute('fill','#2f7d5f');
+      pat.setAttribute('transform','translate(0,-12)');
+    }
+    if(hasGSAP && !reduce){
+      gsap.fromTo(pat,{y:glideThick?10:-10},{y:0,duration:.35,ease:'power2.out'});
+      gsap.fromTo(travel,{opacity:.3},{opacity:1,duration:.3});
+    }
+  }
+  function paintStrap(){
+    var ring=document.getElementById('slevRing');
+    document.getElementById('bandR').setAttribute('opacity', sleeveOn?'0':'1');
+    document.getElementById('bandNote').setAttribute('opacity', sleeveOn?'0':'1');
+    ring.setAttribute('opacity', sleeveOn?'1':'0');
+    var pad=document.getElementById('padS');
+    pad.setAttribute('r', sleeveOn?'14':'11');
+    pad.setAttribute('fill', sleeveOn?'#d94f7a':'#2f7d5f');
+    if(hasGSAP && !reduce) gsap.fromTo(pad,{scale:.85},{scale:1,duration:.3,ease:'back.out(2)',transformOrigin:'88px 70px'});
+  }
+
+  function play(sc){
+    var kind=sc.getAttribute('data-anim');
+    if(kind==='wallsit'){
+      document.getElementById('wsArc').setAttribute('d','M 78 84 Q 104 84 104 110');
+      document.getElementById('wsTxt').setAttribute('opacity','1');
+      if(hasGSAP && !reduce){
+        gsap.fromTo('#wsBody',{y:0},{y:18,duration:1.2,repeat:-1,yoyo:true,repeatDelay:1.6,ease:'power2.inOut'});
+        gsap.fromTo('#wsArc',{opacity:0},{opacity:1,duration:.5});
+        gsap.fromTo('#wsTxt',{opacity:0},{opacity:1,duration:.5,delay:.3});
+      }
+    }
+    if(kind==='slr'){
+      document.getElementById('slrArrow').setAttribute('opacity','1');
+      if(hasGSAP && !reduce){
+        gsap.fromTo('#slrLeg',{rotation:0,transformOrigin:'60px 112px'},
+          {rotation:-16,duration:1.2,repeat:-1,yoyo:true,repeatDelay:.7,ease:'sine.inOut'});
+        gsap.fromTo('#slrArrow',{y:6,opacity:0},{y:0,opacity:1,duration:.5,delay:.3});
+      }
+    }
+    if(kind==='hip'){
+      var wedge=document.getElementById('qWedge');
+      wedge.setAttribute('d','M 126 28 L 126 88 L 152 88 Z');
+      document.getElementById('qTxt').setAttribute('opacity','1');
+      if(hasGSAP && !reduce){
+        gsap.fromTo('#femurL',{rotation:0,transformOrigin:'126px 28px'},
+          {rotation:13,duration:1.6,repeat:-1,yoyo:true,repeatDelay:.5,ease:'sine.inOut'});
+        gsap.fromTo(wedge,{opacity:0},{opacity:1,duration:.6});
+        gsap.fromTo('#qTxt',{opacity:0},{opacity:1,duration:.6,delay:.4});
+      } else {
+        wedge.setAttribute('opacity','1');
+      }
+    }
+    if(kind==='glide'){
+      sc.addEventListener('click',function(){ glideThick=!glideThick; paintGlide(); });
+      paintGlide();
+    }
+    if(kind==='strap'){
+      sc.addEventListener('click',function(){ sleeveOn=!sleeveOn; paintStrap(); });
+      paintStrap();
+    }
+  }
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && !en.target.dataset.played){
+          en.target.dataset.played='1';
+          play(en.target);
+        }
+      });
+    },{threshold:.4});
+    Array.prototype.forEach.call(scenes,function(sc){ io.observe(sc); });
+  } else {
+    Array.prototype.forEach.call(scenes,function(sc){ play(sc); });
+  }
 
   render();
 })();
