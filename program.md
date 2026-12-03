@@ -124,3 +124,26 @@ Write the weight and reps for every set. The one rule that matters: if left does
 Quadriceps strength deficit after knee injury and the return-to-sport threshold near 90 percent symmetry: JOSPT / BJSM return-to-sport consensus literature. Isometric loading for patellofemoral and fat pad pain: multiple small trials, low certainty, reasonable to use. Hypertrophy rep range 8-12 with 3-1-1 tempo: standard strength literature.
 
 Not medical advice. If the pad does not settle in 2 weeks, or the knee clicks, locks or gives way, see a sports physio before Block 2.
+
+## Video demos (verified live 2026-12-03 via YouTube oEmbed)
+
+Each of these resolved and returned the expected channel. The site links them directly from each move.
+
+- Wall sit — Movement As Medicine — https://www.youtube.com/watch?v=792VD_6vrFg
+- Straight-leg raise — Intense Physio — https://www.youtube.com/watch?v=E5PwKDkL2TY
+- Side-lying hip lift — Coury & Buehler PT — https://www.youtube.com/watch?v=BLoG9gKfiPM
+- Banded lateral walk — Novar Sports Physio — https://www.youtube.com/watch?v=_lUgI32Uh18
+- Hip hinge drill — Tangelo — https://www.youtube.com/watch?v=45DQiwq4oKk
+- 90/90 rotation — Physical Therapy First — https://www.youtube.com/watch?v=CcQtcrs4SFY
+- Kneecap glide — Physical Therapy Nation — https://www.youtube.com/watch?v=pScgRDILxeo
+- Goblet squat — Colossus Fitness — https://www.youtube.com/watch?v=q4CSeayuKbo
+- Step-down — Physio REHAB (Tim Keeley) — https://www.youtube.com/watch?v=rvI7OxBQqS4
+- Dumbbell RDL — NASM — https://www.youtube.com/watch?v=aa57T45iFSE
+- Single-leg RDL — Squat University — https://www.youtube.com/watch?v=Zfr6wizR8rs
+- Hip airplane — Movement As Medicine — https://www.youtube.com/watch?v=4XCbYaQGF2o
+- Split squat — E3 Rehab — https://www.youtube.com/watch?v=4bNQITw0VdY
+- Barbell RDL — NASM — https://www.youtube.com/watch?v=xgusDooVfKU
+- Front squat — Jeff Nippard — https://www.youtube.com/watch?v=v-mQm_droHg
+- RFESS — Dr. Jacob Goodin — https://www.youtube.com/watch?v=-DETioRtWn0
+- Plyometrics — Brandon Smitley — https://www.youtube.com/watch?v=e3aKQRB0KIk
+- Single-leg sit to stand — Made 2 Move PT — https://www.youtube.com/watch?v=U16kkcQeG50
