@@ -169,6 +169,46 @@
     text-transform:uppercase;color:var(--c1);margin-bottom:5px}
   .score{display:flex;gap:8px;align-items:center;margin-top:10px;font:600 11px/1.3 ui-monospace,Menlo,monospace;color:var(--mute)}
   .score output{font:800 15px/1 ui-monospace,Menlo,monospace;color:var(--ink)}
+  .runbtn{display:block;width:100%;margin-top:11px;padding:13px;border:0;
+    background:var(--bc);color:#fff;font:800 11px/1 ui-monospace,Menlo,monospace;
+    letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .runbtn:active{opacity:.85}
+  .dembtn{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 8px;border:1.5px solid var(--line);
+    background:#fff;color:var(--ink);font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;
+    text-transform:uppercase;text-decoration:none;cursor:pointer;margin-top:1px}
+  .dembtn:active{background:#f4ece1}
+  .dembtn svg{width:12px;height:12px;fill:#e0562d}
+
+  /* session walkthrough */
+  #sWalk{position:fixed;inset:0;z-index:95;background:var(--bg);display:none;
+    padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+  #sWalk.on{display:block}
+  #sWalk .wrap{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+  #sWalk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #sWalk .top span{font:700 9.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--mute)}
+  #sWalk .close{border:0;background:transparent;font:800 20px/1 ui-monospace,Menlo,monospace;color:var(--ink);cursor:pointer;padding:4px 6px}
+  #sWalk h3{margin:18px 0 4px;font-size:clamp(24px,8vw,30px);line-height:1.1;letter-spacing:-.02em}
+  #sWalk .spec{font:800 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--c1)}
+  #sWalk .note{font-size:13.5px;color:var(--mute);margin:10px 0 0;line-height:1.45}
+  #sSets{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+  #sSets b{padding:11px 13px;border:1.5px solid var(--line);background:#fff;
+    font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  #sSets b.hit{background:var(--c3);border-color:var(--c3);color:#fff}
+  #sVid{display:block;margin-top:16px;padding:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+  #sVid b{display:flex;align-items:center;gap:7px;font-size:13.5px}
+  #sVid b svg{width:16px;height:16px;fill:#e0562d;flex:0 0 16px}
+  #sVid small{display:block;font-size:11.5px;color:var(--mute);margin-top:4px}
+  #sDots{display:flex;gap:4px;margin:20px 0 0}
+  #sDots i{flex:1;height:4px;background:var(--line);display:block}
+  #sDots i.done{background:var(--c3)}
+  #sDots i.now{background:var(--c1)}
+  #sWalk .ctrls{margin-top:auto;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #sWalk .ctrls button{padding:15px 10px;border:0;font:800 11px/1 ui-monospace,Menlo,monospace;
+    letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  #sWalk .ctrls .prev{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  #sWalk .ctrls .main{grid-column:1 / -1;background:var(--c1);color:#fff}
+  #sWalk .ctrls .main:active{opacity:.85}
 
   /* ---- interactive biomechanics ---- */
   .lab{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:10px}
@@ -574,6 +614,29 @@
   </div>
 
   <footer>Not medical advice. If it is not better in 2 weeks, see a sports physio.</footer>
+</div>
+
+<div id="sWalk" role="dialog" aria-modal="true">
+  <div class="wrap">
+    <div class="top">
+      <span id="sBlock">Block 1</span>
+      <button type="button" class="close" id="sClose" aria-label="Close">&times;</button>
+    </div>
+    <h3 id="sName">Move</h3>
+    <div class="spec" id="sSpec">3 x 10</div>
+    <p class="note" id="sNote"></p>
+    <div id="sSets"></div>
+    <a id="sVid" target="_blank" rel="noopener" href="https://www.youtube.com/">
+      <b><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the demo</b>
+      <small></small>
+    </a>
+    <div id="sDots"></div>
+    <div class="ctrls">
+      <button type="button" class="prev" id="sPrev">Back</button>
+      <button type="button" class="main" id="sTimer">Next</button>
+      <button type="button" class="prev" id="sNext" style="grid-column:1 / -1;background:#fff;border:1.5px solid var(--line);color:var(--ink)">Skip to next move</button>
+    </div>
+  </div>
 </div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
@@ -1042,7 +1105,35 @@
     Array.prototype.forEach.call(scenes,function(sc){ play(sc); });
   }
 
-  /* ============ the program ============ */
+  /* the demo library: every move in the program has one verified video */
+  var VID={
+    w_sit:['792VD_6vrFg','Movement As Medicine','Wall sit variations for knee pain'],
+    slr2:['E5PwKDkL2TY','Intense Physio','Straight-leg raise'],
+    sidehip:['BLoG9gKfiPM','Coury & Buehler PT','Side-lying hip abduction'],
+    latwalk:['_lUgI32Uh18','Novar Sports Physio','Banded side steps'],
+    hinge:['45DQiwq4oKk','Tangelo','Hip hinge with a dowel'],
+    '9090':['CcQtcrs4SFY','Physical Therapy First','90/90 shin box'],
+    glide2:['pScgRDILxeo','Physical Therapy Nation','Patellar medial glide'],
+    goblet:['q4CSeayuKbo','Colossus Fitness','Goblet squat form'],
+    stepdown:['rvI7OxBQqS4','Physio REHAB','Step-down progression'],
+    rdl:['aa57T45iFSE','NASM','Dumbbell RDL'],
+    slrdl:['Zfr6wizR8rs','Squat University','Single-leg RDL'],
+    latwalk2:['A12uKYg-Kuo','Horton Barbell','Lateral band walks'],
+    airplane:['4XCbYaQGF2o','Movement As Medicine','Hip airplanes'],
+    rot:['HUZimFZJZWU','Alejandro Matias','90/90 switch'],
+    split:['4bNQITw0VdY','E3 Rehab','Perfect split squats'],
+    rdlbar:['xgusDooVfKU','NASM','Barbell RDL'],
+    front:['v-mQm_droHg','Jeff Nippard','Front squat'],
+    slrdl2:['Zfr6wizR8rs','Squat University','Single-leg RDL'],
+    rfess:['-DETioRtWn0','Dr. Jacob Goodin','Rear-foot-elevated split squat'],
+    pogo:['e3aKQRB0KIk','Brandon Smitley','Plyometric drills, beginner up'],
+    latwalk3:['iC9nKV36Wtw','Markow Training','Hip airplane with rotation'],
+    m1:['xgusDooVfKU','NASM','Barbell RDL'],
+    m2:['q4CSeayuKbo','Colossus Fitness','Goblet squat form'],
+    m3:['4bNQITw0VdY','E3 Rehab','Perfect split squats'],
+    m4:['_lUgI32Uh18','Novar Sports Physio','Banded side steps'],
+    m5:['CcQtcrs4SFY','Physical Therapy First','90/90 shin box']
+  };
   var PROG=[
     {id:'b1',n:'1',t:'Calm and grooved',w:'Weeks 1 to 2',c:'#e0562d',
      scheme:['3 sets','10 to 15 reps','60 to 90 s rest','isos for time'],
@@ -1116,7 +1207,9 @@
       var key='kr:prog:'+m.k;
       row.innerHTML='<input type="checkbox" data-k="'+m.k+'"'+(localStorage.getItem(key)==='1'?' checked':'')+'>'+
         '<span class="pname">'+m.n+'<span class="pspec"><i>'+m.s+'</i></span>'+
-        '<span class="pnote">'+m.x+'</span></span>';
+        '<span class="pnote">'+m.x+'</span></span>'+
+        (VID[m.k]?'<a class="dembtn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+VID[m.k][0]+'">'+
+          '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>demo</a>':'');
       var cb=row.querySelector('input');
       cb.addEventListener('change',function(){
         localStorage.setItem(key,cb.checked?'1':'0');
@@ -1134,10 +1227,88 @@
     gate.className='gate';
     gate.innerHTML='<b>Gate</b>'+b.gate;
     body.appendChild(gate);
+    var run=document.createElement('button');
+    run.type='button'; run.className='runbtn'; run.textContent='Run block '+b.n;
+    run.addEventListener('click',function(){ startSession(b); });
+    body.appendChild(run);
     el.appendChild(head);
     el.appendChild(body);
     progBox.appendChild(el);
   });
+
+  /* ============ guided session runner ============ */
+  var sess={list:[],i:0,block:null};
+  var sWalk=document.getElementById('sWalk');
+  function parseSets(spec){
+    var t=/^(\d+)\s*x\s*(\d+)\s*s\b/.exec(spec);
+    if(t) return {sets:parseInt(t[1],10),reps:parseInt(t[2],10),hold:parseInt(t[2],10)};
+    var m=/^(\d+)\s*x\s*(\d+)/.exec(spec);
+    if(m) return {sets:parseInt(m[1],10),reps:parseInt(m[2],10)};
+    if(/^5\s*x\s*45\s*s/i.test(spec)) return {sets:5,reps:45,hold:45};
+    return {sets:1,reps:0};
+  }
+  function startSession(b){
+    sess.block=b; sess.list=[]; sess.i=0;
+    b.moves.forEach(function(m){
+      sess.list.push({k:m.k,n:m.n,spec:m.s,note:m.x,sp:parseSets(m.s)});
+    });
+    if(!sWalk) return;
+    sWalk.classList.add('on');
+    paintSession();
+  }
+  function paintSession(){
+    if(!sWalk) return;
+    var m=sess.list[sess.i];
+    if(!m){ sWalk.classList.remove('on'); return; }
+    var sp=m.sp;
+    var vid=VID[m.k];
+    setText('sBlock','Block '+sess.block.n+' · '+sess.block.t+' · move '+(sess.i+1)+' of '+sess.list.length);
+    setText('sName',m.n);
+    setText('sSpec',m.spec);
+    setText('sNote',m.note);
+    var setsBox=document.getElementById('sSets');
+    setsBox.innerHTML='';
+    for(var i=0;i<sp.sets;i++){
+      var chip=document.createElement('b');
+      chip.textContent='set '+(i+1);
+      (function(chip){
+        chip.addEventListener('click',function(){
+          chip.className='hit';
+          if(!reduce && fire) fire({particleCount:10,spread:40,startVelocity:18,scalar:.6,
+            origin:{x:.5,y:.75},colors:[sess.block.c],disableForReducedMotion:true});
+        });
+      })(chip);
+      setsBox.appendChild(chip);
+    }
+    var vbox=document.getElementById('sVid');
+    if(vid && vbox){
+      vbox.style.display='';
+      var a=vbox.querySelector('a'); if(a) a.href='https://www.youtube.com/watch?v='+vid[0];
+      var sm=vbox.querySelector('small'); if(sm) sm.textContent=vid[1]+' · '+vid[2];
+    } else if(vbox){
+      vbox.style.display='none';
+    }
+    setText('sTimer',sp.hold?('Hold '+sp.hold+' s'):'Next');
+    var dots=document.getElementById('sDots');
+    if(dots) dots.innerHTML=sess.list.map(function(_,i){
+      return '<i class="'+(i<sess.i?'done':i===sess.i?'now':'')+'"></i>';
+    }).join('');
+  }
+  function on(id,ev,fn){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener(ev,fn);
+  }
+  function setText(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  if(sWalk){
+    on('sNext','click',function(){ sess.i++; paintSession(); });
+    on('sPrev','click',function(){ if(sess.i>0){ sess.i--; paintSession(); } });
+    on('sTimer','click',function(){
+      var m=sess.list[sess.i]; if(!m) return;
+      if(m.sp.hold) startTimer({t:m.n,timer:m.sp.hold},function(){});
+      else { sess.i++; paintSession(); }
+    });
+    on('sClose','click',function(){ sWalk.classList.remove('on'); });
+  }
 
   function scoreProg(){
     var all=document.querySelectorAll('#program input[type=checkbox]');
