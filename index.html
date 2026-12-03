@@ -144,6 +144,32 @@
   footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
   a{color:var(--c1)}
 
+  /* ---- program blocks ---- */
+  .block{border:1px solid var(--line);background:var(--card);margin-bottom:12px;overflow:hidden}
+  .block-h{display:flex;align-items:baseline;gap:9px;padding:12px 14px;cursor:pointer;
+    border-bottom:1px solid transparent}
+  .block.open .block-h{border-bottom-color:var(--line)}
+  .block-n{font:800 20px/1 ui-monospace,Menlo,monospace;color:var(--bc)}
+  .block-h strong{font-size:15px;flex:1;min-width:0}
+  .block-h span{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .block-b{display:none;padding:0 14px 14px}
+  .block.open .block-b{display:block}
+  .scheme{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .scheme b{font:800 11px/1 ui-monospace,Menlo,monospace;padding:6px 8px;background:#f4ece1;color:var(--ink)}
+  .progrow{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0e6d9}
+  .progrow:last-child{border-bottom:0}
+  .progrow input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--bc);cursor:pointer}
+  .progrow .pname{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+  .progrow .pspec{display:block;font:700 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--mute);margin-top:3px}
+  .progrow .pspec i{font-style:normal;color:var(--bc)}
+  .progrow .pnote{display:block;font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+  .gate{margin-top:11px;padding:10px 11px;background:#fdeee7;font-size:12.5px;line-height:1.4}
+  .gate b{display:block;font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--c1);margin-bottom:5px}
+  .score{display:flex;gap:8px;align-items:center;margin-top:10px;font:600 11px/1.3 ui-monospace,Menlo,monospace;color:var(--mute)}
+  .score output{font:800 15px/1 ui-monospace,Menlo,monospace;color:var(--ink)}
+
   /* ---- interactive biomechanics ---- */
   .lab{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:10px}
   .lab h3{margin:0 0 3px;font-size:15.5px}
@@ -348,6 +374,13 @@
     </div>
   </div>
   <div class="pager" id="pager"></div>
+
+  <h2>The program</h2>
+  <p style="font-size:12.5px;color:var(--mute);margin:-4px 0 11px;line-height:1.45">
+    Four blocks, eight weeks. Each block changes the set and rep scheme and nothing else. Tick a box and it stays ticked.
+  </p>
+  <div id="program"></div>
+  <div class="score"><output id="progScore">0 of 26 done</output><span>ticks save on this device only</span></div>
 
   <h2>Your knee, in plain words</h2>
 
@@ -1008,6 +1041,111 @@
   } else {
     Array.prototype.forEach.call(scenes,function(sc){ play(sc); });
   }
+
+  /* ============ the program ============ */
+  var PROG=[
+    {id:'b1',n:'1',t:'Calm and grooved',w:'Weeks 1 to 2',c:'#e0562d',
+     scheme:['3 sets','10 to 15 reps','60 to 90 s rest','isos for time'],
+     moves:[
+      {k:'w_sit',n:'Wall sit, 45 to 60 degrees',s:'5 x 45 s, daily',x:'Set ends if pain climbs past 3.'},
+      {k:'slr2',n:'Straight-leg raise',s:'3 x 10, 10 s hold',x:'Tighten the quad before the lift.'},
+      {k:'sidehip',n:'Side-lying hip lift',s:'3 x 15 each',x:'One second at the top. Slow down.'},
+      {k:'latwalk',n:'Banded lateral walk',s:'3 x 12 steps each way',x:'Band above the knees. No waddle.'},
+      {k:'hinge',n:'Hip hinge drill, no load',s:'3 x 10',x:'Dowel on the back. Three points of contact.'},
+      {k:'9090',n:'90/90 seated rotation',s:'2 x 8 each side',x:'Range you own, not range you force.'},
+      {k:'glide2',n:'Kneecap glide',s:'60 s each edge',x:'No muscle. Movement only.'}
+     ],
+     gate:'Exit to Block 2: single-leg sit-to-stand pain-free both sides, left within one rep of right, and morning pain 2 or less for five days straight.'},
+    {id:'b2',n:'2',t:'Build the base',w:'Weeks 3 to 5',c:'#f2a83b',
+     scheme:['4 sets','8 to 12 reps','90 s rest','3-1-1 tempo'],
+     moves:[
+      {k:'goblet',n:'Goblet squat to 60 degrees',s:'4 x 10',x:'Box or bench sets the depth.'},
+      {k:'stepdown',n:'Step-down from 6 inches',s:'3 x 8 each, 3 s down',x:'Touch, do not drop.'},
+      {k:'rdl',n:'Romanian deadlift, dumbbell',s:'4 x 10',x:'Start at 30 to 40 percent of your old load.'},
+      {k:'slrdl',n:'Single-leg RDL',s:'3 x 8 each',x:'Balance first. Mirror for feedback.'},
+      {k:'latwalk2',n:'Banded lateral walk, heavier',s:'3 x 15 steps',x:'Heavier or slower, not more steps.'},
+      {k:'airplane',n:'Hip airplane, supported',s:'3 x 6 each',x:'Stop at the first wobble.'},
+      {k:'rot',n:'90/90 rotation plus hip flexor stretch',s:'2 x 8, 30 s',x:'Daily, not only on training days.'},
+      {k:'split',n:'Split squat, shortened range',s:'3 x 8 each',x:'Rear foot down. Front knee off the pinch.'}
+     ],
+     gate:'Exit to Block 3: sit-to-stand equal or within one rep, twice in a row, with no morning pain after play.'},
+    {id:'b3',n:'3',t:'Load it',w:'Weeks 6 to 8',c:'#2f7d5f',
+     scheme:['5 sets','5 reps','2 min rest','one rep in reserve'],
+     moves:[
+      {k:'rdlbar',n:'Romanian deadlift, barbell',s:'5 x 5',x:'The heaviest lift of the week.'},
+      {k:'front',n:'Front squat or goblet squat',s:'5 x 5',x:'Full comfortable depth only.'},
+      {k:'slrdl2',n:'Single-leg RDL, loaded',s:'3 x 6 each',x:'Loaded balance is the sport skill.'},
+      {k:'rfess',n:'Rear-foot-elevated split squat',s:'3 x 6 each',x:'Shorten range if the pad speaks.'},
+      {k:'pogo',n:'Pogo hop, then low box jump',s:'3 x 5',x:'Contact quality, not height.'},
+      {k:'latwalk3',n:'Lateral walk plus hip airplane',s:'3 x 15, 3 x 8',x:'Maintain what you built.'}
+     ],
+     gate:'Exit to Block 4: sit-to-stand equal, and single-leg hop for distance left within 10 percent of right.'},
+    {id:'b4',n:'4',t:'Maintenance, forever',w:'Week 9 on',c:'#4a6fd4',
+     scheme:['3 sets','6 to 10 reps','twice a week','rotate the lifts'],
+     moves:[
+      {k:'m1',n:'One hinge',s:'3 x 6 to 10',x:'RDL, trap bar deadlift or hip thrust.'},
+      {k:'m2',n:'One squat pattern',s:'3 x 6 to 10',x:'Rotate so you do not quit.'},
+      {k:'m3',n:'One unilateral',s:'3 x 6 to 10',x:'Split squat, step-up or single-leg RDL.'},
+      {k:'m4',n:'One hip abductor',s:'3 x 15',x:'Never skip this one.'},
+      {k:'m5',n:'Hip rotation, five minutes',s:'Daily',x:'A missed month is how you got here.'}
+     ],
+     gate:'This block is permanent. The other three are the repair.'}
+  ];
+
+  var progBox=document.getElementById('program');
+  PROG.forEach(function(b,bi){
+    var el=document.createElement('div');
+    el.className='block'+(bi===0?' open':'');
+    el.style.setProperty('--bc',b.c);
+    var head=document.createElement('div');
+    head.className='block-h';
+    head.innerHTML='<span class="block-n">'+b.n+'</span><strong>'+b.t+'</strong><span>'+b.w+'</span>';
+    head.addEventListener('click',function(){
+      el.classList.toggle('open');
+      if(hasGSAP && !reduce){
+        gsap.fromTo(el.querySelector('.block-b'),{opacity:0,y:-6},{opacity:1,y:0,duration:.3,ease:'power2.out'});
+      }
+    });
+    var body=document.createElement('div');
+    body.className='block-b';
+    var scheme='<div class="scheme">'+b.scheme.map(function(x){return '<b>'+x+'</b>'}).join('')+'</div>';
+    body.innerHTML=scheme;
+    b.moves.forEach(function(m){
+      var row=document.createElement('label');
+      row.className='progrow';
+      var key='kr:prog:'+m.k;
+      row.innerHTML='<input type="checkbox" data-k="'+m.k+'"'+(localStorage.getItem(key)==='1'?' checked':'')+'>'+
+        '<span class="pname">'+m.n+'<span class="pspec"><i>'+m.s+'</i></span>'+
+        '<span class="pnote">'+m.x+'</span></span>';
+      var cb=row.querySelector('input');
+      cb.addEventListener('change',function(){
+        localStorage.setItem(key,cb.checked?'1':'0');
+        scoreProg();
+        if(cb.checked){
+          var r=row.getBoundingClientRect();
+          if(!reduce && fire) fire({particleCount:14,spread:45,startVelocity:20,scalar:.7,
+            origin:{x:(r.left+r.width-30)/window.innerWidth,y:(r.top+12)/window.innerHeight},
+            colors:[b.c,'#f2a83b','#fffdf9'],disableForReducedMotion:true});
+        }
+      });
+      body.appendChild(row);
+    });
+    var gate=document.createElement('div');
+    gate.className='gate';
+    gate.innerHTML='<b>Gate</b>'+b.gate;
+    body.appendChild(gate);
+    el.appendChild(head);
+    el.appendChild(body);
+    progBox.appendChild(el);
+  });
+
+  function scoreProg(){
+    var all=document.querySelectorAll('#program input[type=checkbox]');
+    var n=0; Array.prototype.forEach.call(all,function(c){ if(c.checked) n++; });
+    var lab=document.getElementById('progScore');
+    if(lab) lab.textContent=n+' of '+all.length+' done';
+  }
+  scoreProg();
 
   render();
 })();
