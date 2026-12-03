@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left Knee — Recovery Plan</title>
+<style>
+  :root{
+    --paper:#f7f3ec; --ink:#1d1b18; --mute:#6f675c;
+    --line:#ded5c6; --card:#fffdf9; --accent:#9c3d1e; --ok:#3f6b4a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 90px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  .kicker{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.03;letter-spacing:-.025em;margin:12px 0 10px;font-weight:700}
+  .sub{color:var(--mute);font-size:15px;margin:0}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .rule{background:var(--ink);color:var(--paper);padding:20px 22px;margin:0 0 8px}
+  .rule strong{color:#fff}
+  .rule p{margin:0;font-size:15px}
+  .rule .big{font:700 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#f3c98b;display:block;margin-bottom:8px;letter-spacing:.02em}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+  .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+  .dose{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:10px}
+  .card p{margin:0;font-size:14.5px;color:#3c3730}
+  .cue{color:var(--mute);font-size:13.5px;margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:12px;align-items:flex-start}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li .m{font:700 12px/1.6 ui-monospace,Menlo,monospace;color:var(--accent);flex:0 0 auto;min-width:18px}
+  .check{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  .check:last-child{border-bottom:0}
+  .box{flex:0 0 20px;width:20px;height:20px;border:1.5px solid var(--ink);margin-top:2px;display:grid;place-items:center;background:transparent}
+  .check.done .box{background:var(--ink)}
+  .check.done .box::after{content:"";width:10px;height:5px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:rotate(-45deg) translate(1px,-2px)}
+  .check.done .lbl{text-decoration:line-through;color:var(--mute)}
+  .lbl{font-size:15px}
+  .lbl small{display:block;color:var(--mute);font-size:13px;margin-top:3px;text-decoration:none}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  td.n{font-family:ui-monospace,Menlo,monospace}
+  .log{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+  .day{border:1px solid var(--line);background:var(--card);padding:8px 6px;text-align:center;font:600 11px/1.5 ui-monospace,Menlo,monospace;color:var(--mute)}
+  .day b{display:block;font-size:13px;color:var(--ink)}
+  .day input{width:100%;border:0;border-top:1px solid var(--line);margin-top:5px;padding:4px 0;text-align:center;font:600 13px ui-monospace,Menlo,monospace;background:transparent;color:var(--accent)}
+  .day input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .flag{background:#fbeee9;border-left:3px solid var(--accent);padding:16px 18px;font-size:14.5px}
+  .flag b{display:block;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+  a{color:var(--accent)}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;text-decoration:none;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer}
+  .btn:hover{background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Left knee · anterior · terminal extension</div>
+  <h1>Recovery plan</h1>
+  <p class="sub">Working diagnosis: infrapatellar fat pad irritation, with patellofemoral load as the alternate. Two weeks of load rules, then reassess. Started 2 December 2026.</p>
+</header>
+
+<div class="rule">
+  <span class="big">The whole plan in one line</span>
+  <p><strong>Keep playing. Stop locking the knee.</strong> Pain during play stays 0–3 of 10, and the next morning is no worse than the day before. Both true means you are under your tolerance. Morning worse means that session was too much.</p>
+</div>
+
+<h2>Daily · tick them off</h2>
+<div class="card">
+  <div class="check" data-k="iso_am"><div class="box"></div><div class="lbl">Mid-range isometric, morning<small>Wall sit at 45–60°. 45 sec × 5, rest 30 sec. Never at full extension.</small></div></div>
+  <div class="check" data-k="iso_pm"><div class="box"></div><div class="lbl">Mid-range isometric, evening<small>Same dose. This is the one that gets skipped.</small></div></div>
+  <div class="check" data-k="slr"><div class="box"></div><div class="lbl">Straight-leg raise<small>Lying down, knee straight but quad tight. 10 sec hold × 10 each leg.</small></div></div>
+  <div class="check" data-k="hip"><div class="box"></div><div class="lbl">Side-lying hip abduction<small>Pillow between knees, top leg in line with body. 2 × 15 each side.</small></div></div>
+  <div class="check" data-k="step"><div class="box"></div><div class="lbl">Step-down, only if pain-free<small>6-inch step, 3 seconds down. 2 × 10. Skip it rather than push through it.</small></div></div>
+  <div class="check" data-k="nolock"><div class="box"></div><div class="lbl">No-lock habit held all day<small>Stand and wait with a soft bend. Do not park on a locked knee.</small></div></div>
+</div>
+
+<h2>The exercises, in detail</h2>
+<div class="grid two">
+  <div class="card">
+    <span class="dose">Isometric · 2× daily</span>
+    <h3>Wall sit, mid-range</h3>
+    <p>Back flat on the wall, thighs at 45–60°, feet shoulder width. Hold 45 seconds, five times.</p>
+    <p class="cue">Why: loads the quad without compressing the fat pad. The last degrees of straightening are the whole problem, so stay away from them.</p>
+  </div>
+  <div class="card">
+    <span class="dose">Daily</span>
+    <h3>Straight-leg raise</h3>
+    <p>Lie down, one knee bent, the other straight. Tighten the quad, lift the straight leg 12 inches, hold 10 seconds, lower slowly. Ten reps, each leg.</p>
+    <p class="cue">Why: quad strength without any knee movement at all. The safest loaded exercise on the list.</p>
+  </div>
+  <div class="card">
+    <span class="dose">Daily</span>
+    <h3>Side-lying hip abduction</h3>
+    <p>On your side, pillow between the knees, top leg raised toward the ceiling and held a beat. 2 × 15 each side.</p>
+    <p class="cue">Why: hip control decides how much load reaches the front of the knee. Weak hip, more kneecap load. This is the part that stops it coming back.</p>
+  </div>
+  <div class="card">
+    <span class="dose">Optional · pain-free only</span>
+    <h3>Step-down</h3>
+    <p>Stand on a 6-inch step, one foot off the edge, lower over 3 seconds until the heel touches, come back up. 2 × 10.</p>
+    <p class="cue">Why: reintroduces real load in a controlled range. If it aches, cut it and keep the other three.</p>
+  </div>
+</div>
+
+<h2>Stop for 14 days</h2>
+<div class="card">
+  <ul class="clean">
+    <li><span class="m">01</span><span>Standing or waiting with the leg locked straight. Keep a slight bend.</span></li>
+    <li><span class="m">02</span><span>Leg extensions in the gym, if they are in your rotation.</span></li>
+    <li><span class="m">03</span><span>Deep lunges that drive into full straightening at speed.</span></li>
+    <li><span class="m">04</span><span>Stretching the knee straight to loosen it. That is the compression that irritates it.</span></li>
+  </ul>
+</div>
+
+<h2>Timeline</h2>
+<table>
+  <tr><th>Phase</th><th>What changes</th><th>Expected</th></tr>
+  <tr><td class="n">Week 1</td><td>Pain rules only. Play everything, remove the end-range reps, daily isometrics.</td><td>Noticeably calmer by day 7</td></tr>
+  <tr><td class="n">Week 2</td><td>Add step-downs if pain-free. Keep the no-lock habit.</td><td>Comfortable in daily life</td></tr>
+  <tr><td class="n">Week 3–4</td><td>Add load: split squats, step-ups, controlled tempo. Keep pain 0–3.</td><td>Back to full play without afternoon ache</td></tr>
+  <tr><td class="n">Week 6</td><td>Strength work stays, twice a week, permanently.</td><td>Relapse protection</td></tr>
+</table>
+
+<h2>Log · daily pain, 0–10</h2>
+<div class="log" id="log"></div>
+<p class="sub" style="margin-top:10px;font-size:13px">Rate the morning after, not during. Two consecutive mornings climbing means cut the week's volume.</p>
+
+<h2>Red flags · stop self-managing</h2>
+<div class="flag">
+  <b>Get it looked at</b>
+  The knee actually locks and will not fully straighten. It gives way. It swells hard within a few hours. Pain wakes you at night. You cannot put weight on it. Or nothing has changed in two weeks.
+</div>
+
+<h2>Sources</h2>
+<div class="card">
+  <ul class="clean">
+    <li><span class="m">→</span><span><a href="https://www.ncbi.nlm.nih.gov/books/NBK589637" target="_blank" rel="noopener">Hoffa pad impingement syndrome</a> — mechanism, Hoffa test, conservative management</span></li>
+    <li><span class="m">→</span><span><a href="https://www.jospt.org/doi/10.2519/jospt.2019.0302" target="_blank" rel="noopener">APTA/JOSPT patellofemoral clinical practice guideline</a> — the diagnostic and treatment standard</span></li>
+    <li><span class="m">→</span><span><a href="https://bjsm.bmj.com/content/58/24/1486.full" target="_blank" rel="noopener">BJSM best practice guide</a> — 65 RCTs, 3,796 participants, free full text</span></li>
+    <li><span class="m">→</span><span><a href="https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-patellofemoral-knee-pain" target="_blank" rel="noopener">NHS exercise videos</a> — the same program with demonstration</span></li>
+    <li><span class="m">→</span><span><a href="https://pocketphysio.app/conditions/fat-pad-impingement/" target="_blank" rel="noopener">Fat pad program</a> — separates fat pad from tendon by symptom pattern</span></li>
+  </ul>
+</div>
+
+<footer>
+  Built for a 26-year-old playing several times a week. Not medical advice. If it is unchanged in two weeks, get hands on it — a sports PT will settle the diagnosis in one visit.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var only = new Date(2026,11,2);
+  var key = function(k){
+    var d = new Date();
+    return 'knee:' + d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate() + ':' + k;
+  };
+  document.querySelectorAll('.check').forEach(function(el){
+    var k = el.getAttribute('data-k');
+    if (localStorage.getItem(key(k)) === '1') el.classList.add('done');
+    el.addEventListener('click', function(){
+      var on = el.classList.toggle('done');
+      localStorage.setItem(key(k), on ? '1' : '0');
+    });
+  });
+  var log = document.getElementById('log');
+  var d = new Date();
+  for (var i = 0; i < 14; i++){
+    var day = new Date(d.getTime() + i*86400000);
+    var cell = document.createElement('div');
+    cell.className = 'day';
+    var wk = ['S','M','T','W','T','F','S'][day.getDay()];
+    cell.innerHTML = '<b>' + day.getDate() + '</b>' + wk;
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.inputMode = 'numeric';
+    inp.maxLength = 2;
+    inp.placeholder = '–';
+    var k = 'knee:log:' + day.getFullYear() + '-' + (day.getMonth()+1) + '-' + day.getDate();
+    inp.value = localStorage.getItem(k) || '';
+    inp.addEventListener('input', function(){
+      var v = this.value.replace(/[^0-9]/g,'').slice(0,2);
+      this.value = v;
+      localStorage.setItem(k, v);
+    });
+    cell.appendChild(inp);
+    log.appendChild(cell);
+  }
+})();
+</script>
+</body>
+</html>
