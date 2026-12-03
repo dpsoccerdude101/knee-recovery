@@ -30,29 +30,27 @@
   .xp-top{display:flex;justify-content:space-between;font:600 10px/1 ui-monospace,Menlo,monospace;
     letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
   .xp-track{height:9px;background:#efe3d4;overflow:hidden}
-  .xp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c2),var(--c1));transition:width .7s cubic-bezier(.22,1,.36,1)}
+  .xp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c2),var(--c1))}
   .streak{flex:0 0 auto;display:flex;align-items:center;gap:4px;font:800 15px/1 ui-monospace,Menlo,monospace}
   .streak svg{width:19px;height:19px}
-  .streak.hot svg{animation:flicker 1.6s ease-in-out infinite}
-  @keyframes flicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.14) rotate(2deg)}}
 
-  .hero{padding:22px 0 0;text-align:center}
-  .hero h1{margin:0;font-size:clamp(30px,10vw,42px);line-height:1;letter-spacing:-.035em;font-weight:800}
+  .hero{padding:12px 0 0;text-align:center}
+  .hero h1{margin:6px 0 0;font-size:clamp(30px,10vw,42px);line-height:1;letter-spacing:-.035em;font-weight:800}
   .hero h1 em{font-style:normal;color:var(--c1)}
   .hero p{margin:7px 0 0;color:var(--mute);font-size:13.5px}
-  .knee-wrap{margin:14px auto 2px;width:210px;max-width:58vw;position:relative}
-  .knee-wrap svg{width:100%;height:auto;display:block;overflow:visible}
-  .arc{stroke-dasharray:230;stroke-dashoffset:230;animation:draw 1.5s .3s cubic-bezier(.22,1,.36,1) forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .knee-label{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;
-    font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c3)}
 
-  .ringcard{display:flex;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);padding:13px 15px;margin:20px 0 6px}
+  #knee3d{width:100%;height:216px;display:block;touch-action:pan-y;cursor:grab}
+  #knee3d:active{cursor:grabbing}
+  .knee-fallback{width:58%;margin:6px auto;display:none}
+  .knee-label{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);margin-top:-4px}
+  .knee-label b{color:var(--c3)}
+
+  .ringcard{display:flex;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);padding:13px 15px;margin:16px 0 6px}
   .ring{position:relative;width:62px;height:62px;flex:0 0 auto}
   .ring svg{transform:rotate(-90deg);width:62px;height:62px}
   .ring .track{fill:none;stroke:#efe3d4;stroke-width:7}
-  .ring .prog{fill:none;stroke:var(--c1);stroke-width:7;stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163;
-    transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)}
+  .ring .prog{fill:none;stroke:var(--c1);stroke-width:7;stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163}
   .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px/1 ui-monospace,Menlo,monospace}
   .ringmeta{flex:1;min-width:0}
   .ringmeta strong{display:block;font-size:15px}
@@ -64,7 +62,7 @@
 
   .quest{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
     padding:13px;margin-bottom:9px;position:relative;overflow:hidden;
-    transition:transform .18s ease,background .25s ease,border-color .25s ease}
+    transition:background .25s ease,border-color .25s ease}
   .quest::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--qc);
     transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.22,1,.36,1)}
   .quest.done::before{transform:scaleY(1)}
@@ -76,13 +74,11 @@
   .qbody small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
   .quest.done{background:#f2f8f4;border-color:#cfe4d7}
   .quest.done .qbody strong{color:var(--mute);text-decoration:line-through}
-  .tick{flex:0 0 27px;width:27px;height:27px;border:2px solid var(--line);display:grid;place-items:center;background:#fff;transition:all .25s ease}
+  .tick{flex:0 0 27px;width:27px;height:27px;border:2px solid var(--line);display:grid;place-items:center;background:#fff;
+    transition:background .25s ease,border-color .25s ease}
   .quest.done .tick{background:var(--ok);border-color:var(--ok)}
-  .tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;
-    opacity:0;transform:scale(.5);transition:all .25s cubic-bezier(.34,1.56,.64,1)}
-  .quest.done .tick svg{opacity:1;transform:scale(1)}
-  .pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .quest.done .tick svg{opacity:1}
   .timerBtn{flex:0 0 auto;font:700 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;
     border:1.5px solid var(--qc);color:var(--qc);background:transparent;padding:8px;cursor:pointer}
   .timerBtn:active{background:var(--qc);color:#fff}
@@ -103,7 +99,7 @@
 
   .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .badge{aspect-ratio:1;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;text-align:center;
-    padding:5px;opacity:.32;filter:grayscale(1);transition:all .4s ease}
+    padding:5px;opacity:.32;filter:grayscale(1)}
   .badge.on{opacity:1;filter:none;border-color:var(--bc);box-shadow:inset 0 0 0 2px var(--bc)}
   .badge svg{width:21px;height:21px;stroke:var(--bc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .badge span{display:block;font:700 8px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-top:3px}
@@ -137,23 +133,19 @@
   .overlay .big{width:min(64vw,230px);height:min(64vw,230px);position:relative;margin:0 auto}
   .overlay .big svg{transform:rotate(-90deg);width:100%;height:100%}
   .overlay .big .t{fill:none;stroke:rgba(255,255,255,.16);stroke-width:9}
-  .overlay .big .p{fill:none;stroke:var(--c2);stroke-width:9;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .95s linear}
+  .overlay .big .p{fill:none;stroke:var(--c2);stroke-width:9;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283}
   .overlay .count{position:absolute;inset:0;display:grid;place-items:center;font:800 54px/1 ui-monospace,Menlo,monospace}
   .overlay h4{margin:20px 0 3px;font-size:19px}
   .overlay p{margin:0;color:rgba(255,255,255,.72);font-size:13.5px}
-  .overlay .breath{width:52px;height:52px;margin:18px auto 0;border-radius:50%;background:radial-gradient(circle,var(--c2),transparent 70%);
-    animation:breathe 4s ease-in-out infinite}
-  @keyframes breathe{0%,100%{transform:scale(.8);opacity:.45}50%{transform:scale(1.3);opacity:1}}
+  .overlay .breath{width:52px;height:52px;margin:18px auto 0;border-radius:50%;
+    background:radial-gradient(circle,var(--c2),transparent 70%)}
   .overlay button{margin-top:24px;background:#fff;color:var(--ink);border:0;padding:14px 28px;
     font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:95}
   footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
   a{color:var(--c1)}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
 <div class="app">
 
   <div class="bar">
@@ -175,18 +167,13 @@
   <div class="hero">
     <h1>Knee <em>Quest</em></h1>
     <p>Seven moves a day. Keep pain at 3 or less.</p>
-    <div class="knee-wrap">
-      <svg viewBox="0 0 220 150" aria-label="Safe knee angle">
-        <path d="M74 12 q18 26 18 50" stroke="#241f1a" stroke-width="16" fill="none" stroke-linecap="round" opacity=".85"/>
-        <path d="M92 62 q10 34 34 58" stroke="#241f1a" stroke-width="15" fill="none" stroke-linecap="round" opacity=".85"/>
-        <circle cx="92" cy="62" r="13" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/>
-        <path class="arc" d="M132 108 A 52 52 0 0 0 132 30" stroke="#2f7d5f" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <line x1="58" y1="14" x2="78" y2="14" stroke="#e0562d" stroke-width="5" stroke-linecap="round"/>
-        <text x="52" y="11" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#e0562d" text-anchor="end">STOP</text>
-        <text x="198" y="74" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#2f7d5f" text-anchor="middle">SAFE</text>
-      </svg>
-      <div class="knee-label">45 to 60 degrees</div>
-    </div>
+    <canvas id="knee3d" aria-label="3D knee, 45 degrees of flexion"></canvas>
+    <svg class="knee-fallback" viewBox="0 0 220 150">
+      <path d="M74 12 q18 26 18 50" stroke="#241f1a" stroke-width="16" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M92 62 q10 34 34 58" stroke="#241f1a" stroke-width="15" fill="none" stroke-linecap="round" opacity=".85"/>
+      <circle cx="92" cy="62" r="13" fill="#fffdf9" stroke="#241f1a" stroke-width="3"/>
+    </svg>
+    <div class="knee-label">Safe zone <b>45 to 60 degrees</b></div>
   </div>
 
   <div class="ringcard">
@@ -223,8 +210,9 @@
   <details>
     <summary>The pad and the pinch</summary>
     <div class="inner">
-      <p>A pad of fat sits behind the kneecap. It fills the gap between the kneecap, the tendon and the thigh bone. It has many nerve endings. It does no work, but it hurts when squeezed.</p>
+      <p>A pad of fat sits behind the kneecap. It fills the gap between the kneecap, the tendon and the thigh bone. It has many nerve endings. It does no work, but it hurts when it is squeezed.</p>
       <p>The gap closes when the knee locks straight. One squeeze does no damage. Thousands cause swelling. A swollen pad takes more space and is squeezed more easily. That is the loop.</p>
+      <p>A low volley and a wide lunge bend the knee deep. The push back up straightens it. Each push squeezes the pad. A session does this hundreds of times.</p>
     </div>
   </details>
   <details>
@@ -244,9 +232,9 @@
     <summary>The five moves, with reasoning</summary>
     <div class="inner">
       <div class="card" style="margin:0 0 9px">
-        <h3>Wall sit</h3>
+        <h3>Wall sit at 45 to 60 degrees</h3>
         <div class="chips"><span class="chip">5 holds</span><span class="chip">45 s</span><span class="chip">rest 30 s</span></div>
-        <ol><li>Put your back on the wall.</li><li>Slide down until the knees bend 45 degrees.</li><li>Hold 45 seconds.</li><li>Slide up. Rest 30 seconds.</li><li>Repeat five times.</li></ol>
+        <ol><li>Put your back on the wall.</li><li>Walk your feet forward.</li><li>Slide down until the knees bend 45 degrees.</li><li>Hold 45 seconds.</li><li>Slide up. Rest 30 seconds.</li><li>Repeat five times.</li></ol>
         <p style="margin-top:8px"><b>Why this angle:</b> the tendon has its longest lever near 45 degrees. Joint force is 2 to 3 times body weight, like walking downstairs. The pad is not squeezed here.</p>
       </div>
       <div class="card" style="margin:0 0 9px">
@@ -268,9 +256,9 @@
         <p style="margin-top:8px"><b>Why no muscle:</b> a thick pad holds the kneecap tight and stops it moving up. Movement repairs that. Strength does not.</p>
       </div>
       <div class="card" style="margin:0">
-        <h3>Step-down</h3>
+        <h3>Step-down from 6 inches</h3>
         <div class="chips"><span class="chip">2 sets</span><span class="chip">10 reps</span><span class="chip">3 s down</span></div>
-        <ol><li>Stand on a 6 inch step.</li><li>Lower the body for 3 seconds.</li><li>Touch the floor with the heel. Push up.</li></ol>
+        <ol><li>Stand on a step 6 inches high.</li><li>Lower the body for 3 seconds.</li><li>Touch the floor with the heel. Push up.</li></ol>
         <p style="margin-top:8px"><b>Why this one:</b> it is a slow split step. The knee bends 40 to 50 degrees, below the range that loads the pad.</p>
       </div>
     </div>
@@ -299,11 +287,11 @@
     <summary>Timeline</summary>
     <div class="inner">
       <table>
-        <tr><th>When</th><th>What changes</th></tr>
-        <tr><td class="n">Week 1</td><td>Daily moves. Strap for play.</td></tr>
-        <tr><td class="n">Week 2</td><td>Add step-downs if pain-free.</td></tr>
-        <tr><td class="n">Week 3 to 4</td><td>Add split squats and step-ups.</td></tr>
-        <tr><td class="n">Week 6</td><td>Two strength days a week. Permanent.</td></tr>
+        <tr><th>When</th><th>What changes</th><th>What to expect</th></tr>
+        <tr><td class="n">Week 1</td><td>Daily moves. Strap for play.</td><td>Less pain by day 7</td></tr>
+        <tr><td class="n">Week 2</td><td>Add step-downs if pain-free.</td><td>Comfortable in daily activity</td></tr>
+        <tr><td class="n">Week 3 to 4</td><td>Add split squats and step-ups.</td><td>Full play without ache</td></tr>
+        <tr><td class="n">Week 6</td><td>Two strength days a week. Permanent.</td><td>Lower risk of return</td></tr>
       </table>
       <p style="margin-top:9px">The pad has a poor blood supply. Healing is slow. Expect 4 to 6 weeks.</p>
     </div>
@@ -343,9 +331,16 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 (function(){
-  var A='#e0562d',B='#f2a83b',C='#2f7d5f',D='#4a6fd4',E='#8a5cd1',F='#d94f7a';
+  'use strict';
+  var COLORS=['#e0562d','#f2a83b','#2f7d5f','#4a6fd4','#8a5cd1','#d94f7a'];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGSAP = typeof window.gsap !== 'undefined';
+  var fire = (typeof window.confetti === 'function') ? window.confetti : function(){};
+
   var ICON={
     wallsit:'<path d="M4 3v18"/><path d="M4 21h17"/><path d="M20 21l-6-9"/><path d="M14 12l-5 3"/>',
     slr:'<path d="M3 19h18"/><path d="M7 19V9"/><path d="M7 12l9-5"/><circle cx="18" cy="6" r="1.6"/>',
@@ -354,20 +349,22 @@
     step:'<path d="M3 20h7v-6h7V8h4"/><path d="M6 6l2 4"/><circle cx="8" cy="4" r="1.5"/>',
     lock:'<rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
   };
+
   var QUESTS=[
-    {k:'wall_am',t:'Wall sit, morning',s:'5 holds \u00b7 45 s \u00b7 rest 30 s',c:A,bg:'#fdeee7',i:'wallsit',timer:45},
-    {k:'slr',t:'Straight-leg raise',s:'10 holds \u00b7 10 s \u00b7 each leg',c:D,bg:'#eaf0fd',i:'slr',timer:10},
-    {k:'hip',t:'Side-lying hip lift',s:'2 sets \u00b7 15 reps \u00b7 each side',c:E,bg:'#f1ecfd',i:'hip',timer:0},
-    {k:'glide',t:'Kneecap glide',s:'60 seconds \u00b7 both ways',c:F,bg:'#fdecf1',i:'glide',timer:60},
-    {k:'wall_pm',t:'Wall sit, evening',s:'5 holds \u00b7 45 s \u00b7 rest 30 s',c:A,bg:'#fdeee7',i:'wallsit',timer:45},
-    {k:'nolock',t:'No locked knee',s:'All day. Soft bend when waiting.',c:C,bg:'#e9f5ee',i:'lock',timer:0},
-    {k:'step',t:'Step-down',s:'2 sets \u00b7 10 reps \u00b7 if pain-free',c:B,bg:'#fdf3e2',i:'step',timer:0}
+    {k:'wall_am',t:'Wall sit, morning',s:'5 holds \u00b7 45 s \u00b7 rest 30 s',c:'#e0562d',bg:'#fdeee7',i:'wallsit',timer:45},
+    {k:'slr',t:'Straight-leg raise',s:'10 holds \u00b7 10 s \u00b7 each leg',c:'#4a6fd4',bg:'#eaf0fd',i:'slr',timer:10},
+    {k:'hip',t:'Side-lying hip lift',s:'2 sets \u00b7 15 reps \u00b7 each side',c:'#8a5cd1',bg:'#f1ecfd',i:'hip',timer:0},
+    {k:'glide',t:'Kneecap glide',s:'60 seconds \u00b7 both ways',c:'#d94f7a',bg:'#fdecf1',i:'glide',timer:60},
+    {k:'wall_pm',t:'Wall sit, evening',s:'5 holds \u00b7 45 s \u00b7 rest 30 s',c:'#e0562d',bg:'#fdeee7',i:'wallsit',timer:45},
+    {k:'nolock',t:'No locked knee',s:'All day. Soft bend when waiting.',c:'#2f7d5f',bg:'#e9f5ee',i:'lock',timer:0},
+    {k:'step',t:'Step-down',s:'2 sets \u00b7 10 reps \u00b7 if pain-free',c:'#f2a83b',bg:'#fdf3e2',i:'step',timer:0}
   ];
+
   var BADGES=[
-    {id:'first',n:'Start',c:A,svg:'<path d="M12 2l3 7h7l-5.5 4.5L19 21l-7-4.5L5 21l2.5-7.5L2 9h7z"/>'},
-    {id:'perfect',n:'Perfect',c:C,svg:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 6-6"/>'},
-    {id:'streak3',n:'3 days',c:E,svg:'<path d="M12 2c1 3-1 4-1 6 0 1.5 1 2 2 2s2-1 2-2c2 2 3 4 3 6a6 6 0 0 1-12 0c0-4 3-6 3-9 0-1 1-2 3-3z"/>'},
-    {id:'week',n:'7 days',c:D,svg:'<path d="M4 19V9m5 10V5m5 14v-8m5 8V7"/>'}
+    {id:'first',n:'Start',c:'#e0562d',svg:'<path d="M12 2l3 7h7l-5.5 4.5L19 21l-7-4.5L5 21l2.5-7.5L2 9h7z"/>'},
+    {id:'perfect',n:'Perfect',c:'#2f7d5f',svg:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 6-6"/>'},
+    {id:'streak3',n:'3 days',c:'#8a5cd1',svg:'<path d="M12 2c1 3-1 4-1 6 0 1.5 1 2 2 2s2-1 2-2c2 2 3 4 3 6a6 6 0 0 1-12 0c0-4 3-6 3-9 0-1 1-2 3-3z"/>'},
+    {id:'week',n:'7 days',c:'#4a6fd4',svg:'<path d="M4 19V9m5 10V5m5 14v-8m5 8V7"/>'}
   ];
 
   var d=new Date(), today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -376,7 +373,8 @@
   function saveDay(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   var state=loadDay('kr:day:'+today);
 
-  var qbox=document.getElementById('quests');
+  /* quest cards */
+  var qbox=document.getElementById('quests'), cards=[];
   QUESTS.forEach(function(q){
     var el=document.createElement('div');
     el.className='quest';
@@ -389,7 +387,7 @@
       '<div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>';
     if(state[q.k]) el.classList.add('done');
     el.addEventListener('click',function(ev){
-      if(ev.target.closest && ev.target.closest('.timerBtn')) return;
+      if(ev.target.closest('.timerBtn')) return;
       toggle(el,q,false);
     });
     var tb=el.querySelector('.timerBtn');
@@ -398,24 +396,38 @@
       startTimer(q,function(){ if(!el.classList.contains('done')) toggle(el,q,true); });
     });
     qbox.appendChild(el);
+    cards.push(el);
   });
+  if(hasGSAP && !reduce){
+    gsap.from(cards,{y:14,opacity:0,duration:.5,stagger:.06,ease:'power2.out'});
+  }
 
   function toggle(el,q,force){
     var on = force===true ? true : !el.classList.contains('done');
     el.classList.toggle('done',on);
-    if(on){el.classList.add('pop');setTimeout(function(){el.classList.remove('pop')},480);}
+    if(on){
+      if(hasGSAP && !reduce){
+        gsap.fromTo(el,{scale:1},{scale:1.03,duration:.16,yoyo:true,repeat:1,ease:'power2.inOut'});
+        gsap.fromTo(el.querySelector('.tick svg'),{scale:.4,opacity:0},{scale:1,opacity:1,duration:.35,ease:'back.out(3)'});
+      }
+      burstAt(el,q.c,false);
+    }
     state[q.k]=on?1:0; saveDay('kr:day:'+today,state);
-    burst(el,q.c,on);
     render();
   }
 
+  /* progress */
+  var ringEl=document.getElementById('ringProg');
   function render(){
     var done=QUESTS.filter(function(q){return state[q.k]}).length,total=QUESTS.length;
-    var ring=document.getElementById('ringProg'),circ=163;
-    ring.style.strokeDashoffset=circ-(done/total)*circ;
+    var circ=163, target=circ-(done/total)*circ;
+    if(hasGSAP && !reduce) gsap.to(ringEl,{strokeDashoffset:target,duration:.7,ease:'power2.out'});
+    else ringEl.style.strokeDashoffset=target;
     document.getElementById('ringNum').textContent=done+'/'+total;
-    document.getElementById('ringTitle').textContent=done===total?'Quest complete':done===0?'Today\u2019s quest':(total-done)+' left today';
-    document.getElementById('ringSub').textContent=done===total?'Nice. Do it again tomorrow.':done===0?'Tap a card when you finish it.':'Keep going.';
+    document.getElementById('ringTitle').textContent=
+      done===total?'Quest complete':done===0?'Today\u2019s quest':(total-done)+' left today';
+    document.getElementById('ringSub').textContent=
+      done===total?'Nice. Do it again tomorrow.':done===0?'Tap a card when you finish it.':'Keep going.';
 
     var xp=0,totalDone=0;
     Object.keys(localStorage).forEach(function(k){
@@ -428,8 +440,10 @@
     var lvl=Math.floor(xp/100)+1,into=xp%100;
     document.getElementById('lvlNum').textContent=lvl;
     document.getElementById('xpLabel').textContent=xp+' XP';
-    document.getElementById('xpFill').style.width=into+'%';
     document.getElementById('xpNext').textContent=(100-into)+' to go';
+    var xf=document.getElementById('xpFill');
+    if(hasGSAP && !reduce) gsap.to(xf,{width:into+'%',duration:.7,ease:'power2.out'});
+    else xf.style.width=into+'%';
 
     var s=0,dd=new Date();
     for(var i=0;i<400;i++){
@@ -439,7 +453,13 @@
       dd.setDate(dd.getDate()-1);
     }
     document.getElementById('streakNum').textContent=s;
-    document.getElementById('streakBox').classList.toggle('hot',s>0);
+    if(hasGSAP && !reduce){
+      var box=document.getElementById('streakBox');
+      if(s>0 && !box.dataset.flame){
+        box.dataset.flame='1';
+        gsap.to(box.querySelector('svg'),{scale:1.13,rotate:3,duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut',transformOrigin:'50% 100%'});
+      }
+    }
 
     var dots=document.getElementById('dots');dots.innerHTML='';
     for(var j=0;j<7;j++){
@@ -451,64 +471,101 @@
       el.title=n2+'/'+QUESTS.length;
       dots.appendChild(el);
     }
+    if(hasGSAP && !reduce){
+      gsap.fromTo(dots.children,{opacity:0,scale:.85},{opacity:1,scale:1,duration:.35,stagger:.03,ease:'power2.out'});
+    }
 
     var bb=document.getElementById('badges');bb.innerHTML='';
+    var newly=[];
     BADGES.forEach(function(b){
-      var on=b.id==='first'?totalDone>=1:b.id==='perfect'?done===QUESTS.length:b.id==='streak3'?s>=3:s>=7;
+      var on = b.id==='first'? totalDone>=1 :
+               b.id==='perfect'? done===QUESTS.length :
+               b.id==='streak3'? s>=3 : s>=7;
       var el=document.createElement('div');
       el.className='badge'+(on?' on':'');
       el.style.setProperty('--bc',b.c);
-      el.innerHTML='<div><svg viewBox="0 0 24 24">'+b.svg+'</svg><span>'+b.n+'</span></div>';
+      el.innerHTML='<svg viewBox="0 0 24 24">'+b.svg+'</svg><span>'+b.n+'</span>';
+      if(on) newly.push(el);
       bb.appendChild(el);
     });
+    if(hasGSAP && !reduce && newly.length){
+      gsap.fromTo(newly,{scale:.7,opacity:0},{scale:1,opacity:1,duration:.45,stagger:.06,ease:'back.out(2)'});
+    }
+    if(done===total && !reduce) burstAt(null,null,true);
   }
 
+  /* confetti */
+  function burstAt(el,color,big){
+    if(reduce || !fire) return;
+    var x=.5,y=.5;
+    if(el){
+      var r=el.getBoundingClientRect();
+      x=(r.left+r.width/2)/window.innerWidth;
+      y=(r.top+r.height/2)/window.innerHeight;
+    }
+    fire({
+      particleCount: big?120:26,
+      spread: big?100:60,
+      startVelocity: big?45:26,
+      decay:.9,
+      scalar: big?1.1:.8,
+      origin:{x:x,y:y},
+      colors: color?[color,'#f2a83b','#fffdf9']:COLORS,
+      disableForReducedMotion:true
+    });
+    if(big){
+      setTimeout(function(){
+        fire({particleCount:70,angle:60,spread:70,origin:{x:0,y:.9},colors:COLORS,disableForReducedMotion:true});
+        fire({particleCount:70,angle:120,spread:70,origin:{x:1,y:.9},colors:COLORS,disableForReducedMotion:true});
+      },180);
+    }
+  }
+
+  /* hold timer */
   var ov=document.getElementById('overlay'),ovP=document.getElementById('ovProg'),
       ovC=document.getElementById('ovCount'),ovT=document.getElementById('ovTitle'),
-      ovS=document.getElementById('ovSub'),tick=null;
+      ovS=document.getElementById('ovSub'),ovB=document.getElementById('ovBreath'),
+      tick=null,breathTween=null;
   function startTimer(q,onDone){
     var total=q.timer,left=total,circ=283;
     ovT.textContent=q.t;
     ovS.textContent=total>20?'Hold the position. Breathe.':'Hold. Then lower slowly.';
-    ovC.textContent=left;ovP.style.strokeDashoffset=0;
+    ovC.textContent=left;
+    ovP.style.strokeDashoffset=0;
     ov.classList.add('on');
+    if(hasGSAP && !reduce){
+      gsap.fromTo(ov.querySelector('.big'),{scale:.86,opacity:0},{scale:1,opacity:1,duration:.4,ease:'back.out(1.8)'});
+      breathTween=gsap.to(ovB,{scale:1.3,opacity:1,duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+    }
     clearInterval(tick);
     tick=setInterval(function(){
       left--;
       ovC.textContent=left>0?left:0;
-      ovP.style.strokeDashoffset=circ-((total-left)/total)*circ;
-      if(left<=0){clearInterval(tick);ov.classList.remove('on');onDone();burst(null,null,true);}
+      var off=circ-((total-left)/total)*circ;
+      if(hasGSAP && !reduce) gsap.to(ovP,{strokeDashoffset:off,duration:.95,ease:'none'});
+      else ovP.style.strokeDashoffset=off;
+      if(left<=0){
+        clearInterval(tick);
+        if(breathTween) breathTween.kill();
+        ov.classList.remove('on');
+        onDone();
+        burstAt(null,null,true);
+      }
     },1000);
   }
-  document.getElementById('ovStop').addEventListener('click',function(){clearInterval(tick);ov.classList.remove('on');});
+  document.getElementById('ovStop').addEventListener('click',function(){
+    clearInterval(tick);
+    if(breathTween) breathTween.kill();
+    ov.classList.remove('on');
+  });
 
-  var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),parts=[],raf=null;
-  function size(){cv.width=window.innerWidth;cv.height=window.innerHeight;}
-  size();window.addEventListener('resize',size);
-  function burst(el,color,big){
-    var r=el?el.getBoundingClientRect():{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0};
-    var cx=r.left+r.width/2,cy=r.top+r.height/2,n=big?70:14;
-    for(var i=0;i<n;i++){
-      parts.push({x:cx,y:cy,vx:(Math.random()-.5)*(big?9:6),vy:(Math.random()-.9)*(big?9:5),
-        s:big?3+Math.random()*4:2+Math.random()*2,c:color||[A,B,C,D,E,F][Math.floor(Math.random()*6)],life:1});
-    }
-    if(!raf) raf=requestAnimationFrame(loop);
-  }
-  function loop(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    for(var i=parts.length-1;i>=0;i--){
-      var p=parts[i];
-      p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.life-=.018;
-      if(p.life<=0){parts.splice(i,1);continue;}
-      ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);
-    }
-    ctx.globalAlpha=1;
-    if(parts.length){raf=requestAnimationFrame(loop);}else{raf=null;ctx.clearRect(0,0,cv.width,cv.height);}
-  }
-
+  /* pain stepper */
   var painKey='kr:pain:'+today,pain=parseInt(localStorage.getItem(painKey),10);
   var out=document.getElementById('painOut');
-  function paintPain(){out.textContent=isNaN(pain)?'\u2013':pain;}
+  function paintPain(){
+    out.textContent=isNaN(pain)?'\u2013':pain;
+    if(hasGSAP && !reduce) gsap.fromTo(out,{scale:1.25},{scale:1,duration:.28,ease:'back.out(2)'});
+  }
   paintPain();
   document.getElementById('painMinus').addEventListener('click',function(){
     pain=isNaN(pain)?0:Math.max(0,pain-1);localStorage.setItem(painKey,pain);paintPain();
@@ -518,6 +575,121 @@
   });
 
   render();
+})();
+</script>
+
+<script type="module">
+/* 3D knee: two bones and a hinge, plus the fat pad that is the whole point.
+   Drag to rotate. Flexes to 45 degrees on load. Falls back to the SVG if WebGL or the CDN fails. */
+(async function(){
+  var cv=document.getElementById('knee3d');
+  if(!cv) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var three;
+  try {
+    three = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js');
+  } catch(e){
+    cv.style.display='none';
+    var fb=document.querySelector('.knee-fallback');
+    if(fb) fb.style.display='block';
+    return;
+  }
+
+  var W=cv.clientWidth||320, H=cv.clientHeight||216;
+  var renderer;
+  try {
+    renderer=new three.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  } catch(e){
+    cv.style.display='none';
+    var fb2=document.querySelector('.knee-fallback');
+    if(fb2) fb2.style.display='block';
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(W,H,false);
+
+  var scene=new three.Scene();
+  var camera=new three.PerspectiveCamera(38,W/H,.1,50);
+  camera.position.set(0,.1,4.4);
+  camera.lookAt(0,0,0);
+
+  scene.add(new three.HemisphereLight(0xffffff,0xe8dbcb,1.4));
+  var key=new three.DirectionalLight(0xffffff,1.6); key.position.set(2.4,3,2.6); scene.add(key);
+  var rim=new three.DirectionalLight(0xf2a83b,.9); rim.position.set(-2.6,-1.2,-1.8); scene.add(rim);
+
+  var boneMat=new three.MeshStandardMaterial({color:0xf6ece0,roughness:.55,metalness:0});
+  var jointMat=new three.MeshStandardMaterial({color:0xe0562d,roughness:.42,metalness:.05});
+  var padMat=new three.MeshStandardMaterial({color:0x2f7d5f,roughness:.5,metalness:0});
+
+  var rig=new three.Group(); scene.add(rig);
+
+  var thigh=new three.Mesh(new three.CapsuleGeometry(.2,1.0,8,20),boneMat);
+  thigh.position.set(0,.76,0); rig.add(thigh);
+
+  var hinge=new three.Group(); rig.add(hinge);
+  var shin=new three.Mesh(new three.CapsuleGeometry(.17,.9,8,20),boneMat);
+  shin.position.set(0,-.59,0); hinge.add(shin);
+
+  var joint=new three.Mesh(new three.SphereGeometry(.26,28,20),jointMat);
+  rig.add(joint);
+
+  var pad=new three.Mesh(new three.SphereGeometry(.15,20,16),padMat);
+  pad.scale.set(1,.8,.62);
+  pad.position.set(0,-.18,.19);
+
+  /* the pad lives in front of the joint, not swinging with the shin, so it stays in the rig */
+  rig.add(pad);
+
+  var arcPts=[];
+  for(var a=20;a<=135;a+=3){
+    var rad=a*Math.PI/180, r=.62;
+    arcPts.push(new three.Vector3(Math.sin(rad)*r, -Math.cos(rad)*r, .06));
+  }
+  var arc=new three.Line(
+    new three.BufferGeometry().setFromPoints(arcPts),
+    new three.LineBasicMaterial({color:0x2f7d5f,transparent:true,opacity:.85})
+  );
+  hinge.add(arc);
+
+  rig.rotation.y=-.34;
+
+  var flex=0, targetFlex=reduce ? 45*Math.PI/180 : 0, frames=0;
+  var down=false,lastX=0;
+
+  cv.addEventListener('pointerdown',function(e){down=true;lastX=e.clientX;if(cv.setPointerCapture)cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointerup',function(){down=false});
+  cv.addEventListener('pointercancel',function(){down=false});
+  cv.addEventListener('pointermove',function(e){
+    if(!down) return;
+    rig.rotation.y += (e.clientX-lastX)*.01;
+    lastX=e.clientX;
+  });
+
+  function resize(){
+    var w=cv.clientWidth,h=cv.clientHeight;
+    if(!w||!h) return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize',resize);
+
+  var LERP=1-Math.exp(-1/22);
+  function frame(){
+    frames++;
+    if(reduce){ flex=targetFlex; }
+    else {
+      if(frames>24) targetFlex=45*Math.PI/180;
+      flex += (targetFlex-flex)*LERP;
+      if(!down) rig.rotation.y += .002;
+    }
+    hinge.rotation.x=flex;
+    var k=Math.min(flex/(45*Math.PI/180),1);
+    pad.position.z=.19+k*.09;
+    pad.material.color.setRGB(0.184+0.70*k, 0.490-0.13*k, 0.372-0.21*k);
+    renderer.render(scene,camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
 })();
 </script>
 </body>
