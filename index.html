@@ -3,266 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Left Knee — Recovery Plan</title>
+<title>Left knee recovery plan</title>
 <style>
-  :root{
-    --paper:#f7f3ec; --ink:#1d1b18; --mute:#6f675c;
-    --line:#ded5c6; --card:#fffdf9; --accent:#9c3d1e; --ok:#3f6b4a;
-  }
+  :root{--paper:#f7f3ec;--ink:#1d1b18;--mute:#6f675c;--line:#ded5c6;--card:#fffdf9;--accent:#9c3d1e;--ref:#4d5c45;--exp:#3f4a63}
   *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 90px}
-  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
-  .kicker{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  h1{font-size:clamp(30px,6vw,46px);line-height:1.03;letter-spacing:-.025em;margin:12px 0 10px;font-weight:700}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 22px 90px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+  .kicker{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 10px;font-weight:700}
   .sub{color:var(--mute);font-size:15px;margin:0}
-  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  .rule{background:var(--ink);color:var(--paper);padding:20px 22px;margin:0 0 8px}
-  .rule strong{color:#fff}
-  .rule p{margin:0;font-size:15px}
-  .rule .big{font:700 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#f3c98b;display:block;margin-bottom:8px;letter-spacing:.02em}
-  .grid{display:grid;gap:12px;grid-template-columns:1fr}
-  @media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
-  .card{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
-  .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
-  .dose{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:10px}
-  .card p{margin:0;font-size:14.5px;color:#3c3730}
-  .cue{color:var(--mute);font-size:13.5px;margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
-  ul.clean{list-style:none;padding:0;margin:0}
-  ul.clean li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:12px;align-items:flex-start}
-  ul.clean li:last-child{border-bottom:0}
-  ul.clean li .m{font:700 12px/1.6 ui-monospace,Menlo,monospace;color:var(--accent);flex:0 0 auto;min-width:18px}
-  .check{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  h2{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
+  .tag{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:4px 6px;background:var(--accent);color:#fff}
+  .tag.ref{background:var(--ref)}.tag.exp{background:var(--exp)}
+  .rule{background:var(--ink);color:var(--paper);padding:18px 20px}
+  .rule p{margin:0;font-size:15.5px}
+  .rule b{color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);padding:18px;margin-bottom:10px}
+  .card h3{margin:0 0 12px;font-size:18px;letter-spacing:-.01em}
+  .specs{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .spec{font:600 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+  .spec b{display:block;font-size:16px;color:var(--ink);letter-spacing:0;margin-top:3px}
+  .steps{margin:0;padding-left:22px}
+  .steps li{margin:6px 0;font-size:15px}
+  .why{margin-top:16px;padding-top:12px;border-top:1px dotted var(--line);font-size:14.5px}
+  .why h4{margin:0 0 6px;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--exp)}
+  .why p{margin:0 0 7px}
+  .why p:last-child{margin:0}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
   .check:last-child{border-bottom:0}
-  .box{flex:0 0 20px;width:20px;height:20px;border:1.5px solid var(--ink);margin-top:2px;display:grid;place-items:center;background:transparent}
+  .box{flex:0 0 20px;width:20px;height:20px;border:1.5px solid var(--ink);margin-top:2px;display:grid;place-items:center}
   .check.done .box{background:var(--ink)}
   .check.done .box::after{content:"";width:10px;height:5px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:rotate(-45deg) translate(1px,-2px)}
   .check.done .lbl{text-decoration:line-through;color:var(--mute)}
   .lbl{font-size:15px}
   .lbl small{display:block;color:var(--mute);font-size:13px;margin-top:3px;text-decoration:none}
-  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-  th{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-  td.n{font-family:ui-monospace,Menlo,monospace}
-  td.hl{color:var(--accent);font-weight:700}
-  .log{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:600 10px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  td.n{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+  td.hi{color:var(--accent);font-weight:700}
+  .note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+  ul.flat{list-style:none;padding:0;margin:0}
+  ul.flat li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+  ul.flat li:last-child{border-bottom:0}
+  ul.flat b{font:700 11px/1 ui-monospace,Menlo,monospace;color:var(--accent);margin-right:9px}
+  .log{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
   .day{border:1px solid var(--line);background:var(--card);padding:8px 6px;text-align:center;font:600 11px/1.5 ui-monospace,Menlo,monospace;color:var(--mute)}
   .day b{display:block;font-size:13px;color:var(--ink)}
   .day input{width:100%;border:0;border-top:1px solid var(--line);margin-top:5px;padding:4px 0;text-align:center;font:600 13px ui-monospace,Menlo,monospace;background:transparent;color:var(--accent)}
-  .day input:focus{outline:2px solid var(--accent);outline-offset:1px}
   .flag{background:#fbeee9;border-left:3px solid var(--accent);padding:16px 18px;font-size:14.5px}
-  .flag b{display:block;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+  .flag b{display:block;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
   a{color:var(--accent)}
-  .btn{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;text-decoration:none;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer}
-  .btn:hover{background:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <div class="kicker">Left knee · Hoffa pad impingement</div>
-  <h1>Hoffa pad<br>recovery plan</h1>
-  <p class="sub">Infrapatellar fat pad impingement, confirmed by mechanism and the terminal-extension pattern. The pad is pinched between kneecap, tendon and femur every time the knee locks straight. Two weeks of load rules, then reassess. Started 2 December 2026.</p>
+  <div class="kicker">Left knee · Hoffa fat pad</div>
+  <h1>Recovery plan</h1>
+  <p class="sub">Start 2 December 2026. Review 16 December 2026. The pad sits behind the kneecap. It gets squeezed when the knee locks straight.</p>
 </header>
 
 <div class="rule">
-  <span class="big">The whole plan in one line</span>
-  <p><strong>Keep playing. Stop locking the knee.</strong> Pain during play stays 0–3 of 10, and the next morning is no worse than the day before. Both true means you are under your tolerance. Morning worse means that session was too much.</p>
+  <p><b>Keep playing. Do not lock the knee.</b> Keep the pain at 3 or less out of 10 during play. The next morning must feel the same or better than the day before. If the morning is worse, the last session was too long.</p>
 </div>
 
-<h2>Daily · tick them off</h2>
+<h2><span class="tag">How to</span>Do today's session</h2>
 <div class="card">
-  <div class="check" data-k="iso_am"><div class="box"></div><div class="lbl">Mid-range isometric, morning<small>Wall sit at 45–60°. 45 sec × 5, rest 30 sec. Never at full extension.</small></div></div>
-  <div class="check" data-k="iso_pm"><div class="box"></div><div class="lbl">Mid-range isometric, evening<small>Same dose. This is the one that gets skipped.</small></div></div>
-  <div class="check" data-k="slr"><div class="box"></div><div class="lbl">Straight-leg raise<small>Lying down, knee straight but quad tight. 10 sec hold × 10 each leg.</small></div></div>
-  <div class="check" data-k="hip"><div class="box"></div><div class="lbl">Side-lying hip abduction<small>Pillow between knees, top leg in line with body. 2 × 15 each side.</small></div></div>
-  <div class="check" data-k="step"><div class="box"></div><div class="lbl">Step-down, only if pain-free<small>6-inch step, 3 seconds down. 2 × 10. Skip it rather than push through it.</small></div></div>
-  <div class="check" data-k="tapemob"><div class="box"></div><div class="lbl">Patellar glide, both directions<small>Knead the kneecap gently side to side for 60 seconds. Restores the movement the pad stiffens up.</small></div></div>
-  <div class="check" data-k="nolock"><div class="box"></div><div class="lbl">No-lock habit held all day<small>Stand and wait with a soft bend. Do not park on a locked knee. Do not sit long with it folded tight either.</small></div></div>
+  <div class="check" data-k="iso_am"><div class="box"></div><div class="lbl">Wall sit, morning<small>45 to 60 degrees. 5 holds of 45 seconds.</small></div></div>
+  <div class="check" data-k="slr"><div class="box"></div><div class="lbl">Straight-leg raise<small>10 holds of 10 seconds. Each leg.</small></div></div>
+  <div class="check" data-k="hip"><div class="box"></div><div class="lbl">Side-lying hip lift<small>2 sets of 15. Each side.</small></div></div>
+  <div class="check" data-k="mob"><div class="box"></div><div class="lbl">Kneecap glide<small>60 seconds. Both directions.</small></div></div>
+  <div class="check" data-k="iso_pm"><div class="box"></div><div class="lbl">Wall sit, evening<small>Same dose as the morning.</small></div></div>
+  <div class="check" data-k="nolock"><div class="box"></div><div class="lbl">No locked knee all day<small>Stand with a soft bend. Sit with the knee open.</small></div></div>
+  <div class="check" data-k="step"><div class="box"></div><div class="lbl">Step-down, only if pain-free<small>6 inch step. 2 sets of 10.</small></div></div>
 </div>
 
-<h2>The exercises, in detail</h2>
-<div class="grid two">
-  <div class="card">
-    <span class="dose">Isometric · 2× daily</span>
-    <h3>Wall sit, mid-range</h3>
-    <p>Back flat on the wall, thighs at 45–60°, feet shoulder width. Hold 45 seconds, five times.</p>
-    <p class="cue">Why: loads the quad without compressing the fat pad. The last degrees of straightening are the whole problem, so stay away from them.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Daily</span>
-    <h3>Straight-leg raise</h3>
-    <p>Lie down, one knee bent, the other straight. Tighten the quad, lift the straight leg 12 inches, hold 10 seconds, lower slowly. Ten reps, each leg.</p>
-    <p class="cue">Why: quad strength without any knee movement at all. The safest loaded exercise on the list.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Daily</span>
-    <h3>Side-lying hip abduction</h3>
-    <p>On your side, pillow between the knees, top leg raised toward the ceiling and held a beat. 2 × 15 each side.</p>
-    <p class="cue">Why: hip control decides how much load reaches the front of the knee. Weak hip, more kneecap load. This is the part that stops it coming back.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Before play</span>
-    <h3>Infrapatellar strap</h3>
-    <p>Thin band, not a sleeve, sitting just below the kneecap over the tendon. Snug, not tight. Wear it for sessions, not all day.</p>
-    <p class="cue">Why: cadaveric work shows it lowers fat pad pressure and patellofemoral contact pressure by around 10%. The only intervention with a mechanism aimed at this specific tissue.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Optional · pain-free only</span>
-    <h3>Step-down</h3>
-    <p>Stand on a 6-inch step, one foot off the edge, lower over 3 seconds until the heel touches, come back up. 2 × 10.</p>
-    <p class="cue">Why: reintroduces real load in a controlled range. If it aches, cut it and keep the other three.</p>
-  </div>
-</div>
-
-<h2>Stop for 14 days</h2>
+<h2><span class="tag ref">Reference</span>Where the pressure goes</h2>
 <div class="card">
-  <ul class="clean">
-    <li><span class="m">01</span><span>Standing or waiting with the leg locked straight. Keep a slight bend.</span></li>
-    <li><span class="m">02</span><span>Leg extensions in the gym, if they are in your rotation.</span></li>
-    <li><span class="m">03</span><span>Deep lunges that drive into full straightening at speed.</span></li>
-    <li><span class="m">04</span><span>Stretching the knee straight to loosen it. That is the compression that irritates it.</span></li>
-    <li><span class="m">05</span><span>Long stretches sitting with the knee folded tight, cinema seats and long drives included. Sustained flexion loads the pad too.</span></li>
-    <li><span class="m">06</span><span>Kneeling on the front of the knee, even briefly. Direct pressure on the pad.</span></li>
-  </ul>
-</div>
-
-<h2>Timeline</h2>
-<table>
-  <tr><th>Phase</th><th>What changes</th><th>Expected</th></tr>
-  <tr><td class="n">Week 1</td><td>Pain rules only. Play everything, remove the end-range reps, daily isometrics, strap for sessions.</td><td>Noticeably calmer by day 7</td></tr>
-  <tr><td class="n">Week 2</td><td>Add step-downs if pain-free. Keep the no-lock habit.</td><td>Comfortable in daily life</td></tr>
-  <tr><td class="n">Week 3–4</td><td>Add load: split squats, step-ups, controlled tempo. Keep pain 0–3.</td><td>Back to full play without afternoon ache</td></tr>
-  <tr><td class="n">Week 6</td><td>Strength work stays, twice a week, permanently.</td><td>Relapse protection</td></tr>
-  <tr><td class="n">Caveat</td><td>The pad has a poor blood supply at its centre. Inflammation clears slowly and thickening takes weeks, not days.</td><td>Faster return means you got lucky, not that you healed early</td></tr>
-</table>
-
-<h2>Log · daily pain, 0–10</h2>
-<div class="log" id="log"></div>
-<p class="sub" style="margin-top:10px;font-size:13px">Rate the morning after, not during. Two consecutive mornings climbing means cut the week's volume.</p>
-
-<h2>Red flags · stop self-managing</h2>
-<div class="flag">
-  <b>Get it looked at</b>
-  The knee actually locks and will not fully straighten. It gives way. It swells hard within a few hours. Pain wakes you at night. You cannot put weight on it. Or nothing has changed in two weeks.
-</div>
-
-<h2>Biomechanics · where the load goes</h2>
-<div class="card">
-  <p style="margin-bottom:14px">The knee has two forces worth steering, and they peak in different places. Patellofemoral joint reaction force (PFJRF) climbs as the knee bends and peaks around 45–90°. Fat pad pressure peaks the other way, at full extension. That split is the entire reason the plan is built the way it is: work in the middle, live away from the end.</p>
   <table>
-    <tr><th>Position</th><th>PFJRF</th><th>Fat pad pressure</th></tr>
-    <tr><td class="n">Full extension, locked</td><td>Low</td><td class="hl">Highest</td></tr>
-    <tr><td class="n">0–20° (terminal extension)</td><td>Low</td><td class="hl">High</td></tr>
-    <tr><td class="n">45–60° (wall sit)</td><td class="hl">High</td><td>Low</td></tr>
-    <tr><td class="n">90° deep squat</td><td>Highest</td><td>Moderate</td></tr>
-    <tr><td class="n">Sustained deep flexion</td><td>Moderate</td><td>High</td></tr>
+    <tr><th>Knee position</th><th>Joint force</th><th>Pad pressure</th></tr>
+    <tr><td>Locked straight</td><td>Low</td><td class="hi">Highest</td></tr>
+    <tr><td class="n">0 to 20 degrees</td><td>Low</td><td class="hi">High</td></tr>
+    <tr><td class="n">45 to 60 degrees</td><td class="hi">High</td><td>Low</td></tr>
+    <tr><td class="n">90 degrees</td><td>Highest</td><td>Medium</td></tr>
+    <tr><td>Long deep bend</td><td>Medium</td><td class="hi">High</td></tr>
   </table>
-  <p class="cue">The wall sit deliberately sits in the high-PFJRF column. That is fine here: the pad is not being pinched, and the quad gets loaded. If this were a kneecap-cartilage problem the plan would be inverted.</p>
+  <p class="note">Joint force and pad pressure peak in different positions. The plan keeps you in the middle of the range.</p>
 </div>
 
-<div class="grid two" style="margin-top:12px">
-  <div class="card">
-    <span class="dose">Wall sit · 45–60°</span>
-    <h3>Why this angle</h3>
-    <p>Patellar tendon moment arm peaks near 45° of flexion, roughly 40–60 mm of leverage. That is where the quad can produce the most extension torque per unit of muscle force, so the isometric hits the muscle hard while the joint stays under 20° of its own end range.</p>
-    <p class="cue">PFJRF here is around 2–3× body weight, similar to stair descent. Real load, wrong place for the pad to be compressed.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Straight-leg raise</span>
-    <h3>Quad without knee motion</h3>
-    <p>The knee is held at 0° but no joint rotation is happening. The quad works isometrically to stop the knee buckling under the hip flexion moment, which is a fraction of body weight, not the whole thing.</p>
-    <p class="cue">Static compression at low force is tolerated; repeated compression at high force is not. That difference is why this exercise is safe when a locked-knee stance is not.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Side-lying abduction</span>
-    <h3>Why the hip changes the knee</h3>
-    <p>Weak gluteus medius lets the femur drift into adduction and internal rotation under load. That increases the Q-angle, tilts the patella laterally, and raises peak lateral contact pressure on the trochlea.</p>
-    <p class="cue">The knee is downstream of the hip. Training the hip reduces how much the knee has to absorb before the pad even comes into it.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Step-down · 6 inch</span>
-    <h3>Eccentric and frontal plane</h3>
-    <p>Lowering is eccentric quad work while the hip resists collapse. A 6-inch step keeps peak flexion around 40–50°, under the range where the pad loads, while reintroducing deceleration, which is what pickleball actually asks for.</p>
-    <p class="cue">The lunge and split-step are just fast step-downs. This is the rehearsal.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Patellar glide</span>
-    <h3>Mechanical, not muscular</h3>
-    <p>The pad tethers to the patella and the tibia. As it fibroses it stiffens the whole anterior interval and restricts superior glide. Mobilising the patella restores the movement the pad is stealing.</p>
-    <p class="cue">This is why glide is in the plan even though it loads no muscle. The restriction is structural.</p>
-  </div>
-  <div class="card">
-    <span class="dose">Infrapatellar strap</span>
-    <h3>Why a band and not a sleeve</h3>
-    <p>The strap sits distal to the patella, over the tendon, and slightly alters the tendon's line of pull. Cadaveric modelling puts the effect at roughly a 10% drop in fat pad pressure and in patellofemoral contact pressure.</p>
-    <p class="cue">A sleeve compresses the pad directly, which is the opposite of the goal. Thin band, below the kneecap, during sessions only.</p>
-  </div>
-</div>
+<h2><span class="tag ref">Reference</span>The five exercises</h2>
 
-<h2>Sources</h2>
 <div class="card">
-  <ul class="clean">
-    <li><span class="m">→</span><span><a href="https://www.ncbi.nlm.nih.gov/books/NBK589637" target="_blank" rel="noopener">Hoffa pad impingement syndrome</a> — mechanism, Hoffa test, conservative management</span></li>
-    <li><span class="m">→</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445162" target="_blank" rel="noopener">Infrapatellar straps and patellar tendon strain</a> — the ~10% fat pad pressure reduction</span></li>
-    <li><span class="m">→</span><span><a href="https://www.jospt.org/doi/10.2519/jospt.2019.0302" target="_blank" rel="noopener">APTA/JOSPT patellofemoral clinical practice guideline</a> — the neighbouring condition, useful for what to rule out</span></li>
-    <li><span class="m">→</span><span><a href="https://bjsm.bmj.com/content/58/24/1486.full" target="_blank" rel="noopener">BJSM best practice guide</a> — 65 RCTs, 3,796 participants, free full text</span></li>
-    <li><span class="m">→</span><span><a href="https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-patellofemoral-knee-pain" target="_blank" rel="noopener">NHS exercise videos</a> — the same program with demonstration</span></li>
-    <li><span class="m">→</span><span><a href="https://pocketphysio.app/conditions/fat-pad-impingement/" target="_blank" rel="noopener">Fat pad program</a> — separates fat pad from tendon by symptom pattern</span></li>
-    <li><span class="m">→</span><span><a href="https://bjsm.bmj.com/content/56/9/521" target="_blank" rel="noopener">PFJ reaction force by activity</a> — walking 0.9, stair descent 2.8, running 5.2 body weights</span></li>
-    <li><span class="m">→</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5095937" target="_blank" rel="noopener">Patellofemoral biomechanics</a> — force versus flexion angle, patellar contribution to torque</span></li>
+  <h3>Wall sit at 45 to 60 degrees</h3>
+  <div class="specs">
+    <div class="spec">Holds<b>5</b></div>
+    <div class="spec">Hold<b>45 s</b></div>
+    <div class="spec">Rest<b>30 s</b></div>
+    <div class="spec">Knee angle<b>45 to 60°</b></div>
+  </div>
+  <ol class="steps">
+    <li>Put your back against a wall.</li>
+    <li>Walk your feet forward.</li>
+    <li>Slide down until the knees bend to 45 degrees.</li>
+    <li>Hold for 45 seconds.</li>
+    <li>Slide up. Rest for 30 seconds.</li>
+    <li>Repeat five times.</li>
+  </ol>
+  <div class="why">
+    <h4>Why this angle</h4>
+    <p>The tendon below the kneecap has its longest lever near 45 degrees. The thigh muscle does its most work at this angle. Joint force is 2 to 3 times body weight. That is the same load as walking down stairs.</p>
+    <p>The pad is not squeezed at 45 degrees. Do not bend past 60 degrees. Do not straighten the knee fully.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Straight-leg raise</h3>
+  <div class="specs">
+    <div class="spec">Holds<b>10</b></div>
+    <div class="spec">Hold<b>10 s</b></div>
+    <div class="spec">Legs<b>both</b></div>
+  </div>
+  <ol class="steps">
+    <li>Lie on your back.</li>
+    <li>Bend one knee. Keep the other leg straight.</li>
+    <li>Tighten the thigh muscle of the straight leg.</li>
+    <li>Lift the leg 12 inches.</li>
+    <li>Hold for 10 seconds.</li>
+    <li>Lower the leg slowly.</li>
+  </ol>
+  <div class="why">
+    <h4>Why this is safe</h4>
+    <p>The knee stays straight. The knee does not move. The muscle holds the weight of the leg only. That force is small.</p>
+    <p>A small force for a short time is safe. A large force for a long time is not. This is the difference between this exercise and standing with a locked knee.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Side-lying hip lift</h3>
+  <div class="specs">
+    <div class="spec">Sets<b>2</b></div>
+    <div class="spec">Reps<b>15</b></div>
+    <div class="spec">Sides<b>both</b></div>
+  </div>
+  <ol class="steps">
+    <li>Lie on your side.</li>
+    <li>Put a pillow between the knees.</li>
+    <li>Keep the top leg in line with the body.</li>
+    <li>Lift the top leg.</li>
+    <li>Hold for 1 second.</li>
+    <li>Lower the leg slowly.</li>
+  </ol>
+  <div class="why">
+    <h4>Why the hip changes the knee</h4>
+    <p>Weak hip muscles let the thigh roll inward. The kneecap then pulls to the outside. The outer surface of the joint takes more pressure.</p>
+    <p>The knee sits below the hip. Train the hip and the knee takes less load.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Kneecap glide</h3>
+  <div class="specs">
+    <div class="spec">Time<b>60 s</b></div>
+    <div class="spec">Directions<b>both</b></div>
+  </div>
+  <ol class="steps">
+    <li>Sit with the leg straight and relaxed.</li>
+    <li>Put two fingers on the inner edge of the kneecap.</li>
+    <li>Push the kneecap gently to the outside.</li>
+    <li>Hold for 2 seconds. Release.</li>
+    <li>Continue for 30 seconds.</li>
+    <li>Move the fingers to the outer edge. Repeat.</li>
+  </ol>
+  <div class="why">
+    <h4>Why no muscle works here</h4>
+    <p>The pad connects to the kneecap and to the shin bone. A thick pad holds the kneecap tight. The kneecap then cannot move up.</p>
+    <p>This loss is structural. Muscle strength does not repair it. Movement does.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Step-down from 6 inches</h3>
+  <div class="specs">
+    <div class="spec">Sets<b>2</b></div>
+    <div class="spec">Reps<b>10</b></div>
+    <div class="spec">Tempo<b>3 s down</b></div>
+  </div>
+  <ol class="steps">
+    <li>Stand on a step 6 inches high.</li>
+    <li>Put one foot near the edge.</li>
+    <li>Lower the body for 3 seconds.</li>
+    <li>Touch the floor with the heel.</li>
+    <li>Push up to the start.</li>
+    <li>Stop the set if the knee hurts.</li>
+  </ol>
+  <div class="why">
+    <h4>Why this is the court exercise</h4>
+    <p>This is a slow split step. The knee bends 40 to 50 degrees. The pad does not load at this angle.</p>
+    <p>The leg learns to control the body as it lands. That is the movement pickleball asks for.</p>
+  </div>
+</div>
+
+<h2><span class="tag ref">Reference</span>Before play · the strap</h2>
+<div class="card">
+  <div class="specs">
+    <div class="spec">Type<b>thin band</b></div>
+    <div class="spec">Place<b>below kneecap</b></div>
+    <div class="spec">Use<b>play only</b></div>
+  </div>
+  <ol class="steps">
+    <li>Put the strap below the kneecap.</li>
+    <li>Put it over the tendon.</li>
+    <li>Make it tight but not painful.</li>
+    <li>Take it off after play.</li>
+  </ol>
+  <div class="why">
+    <h4>Why a band and not a sleeve</h4>
+    <p>The band changes the pull of the tendon. Tests on dead knees show about 10 percent less pressure on the pad.</p>
+    <p>A sleeve presses on the pad. Do not use a sleeve.</p>
+  </div>
+</div>
+
+<h2><span class="tag">How to</span>Play and recover</h2>
+<div class="card">
+  <ul class="flat">
+    <li><b>01</b>Put the strap on before play.</li>
+    <li><b>02</b>Keep a soft bend when you wait for the ball.</li>
+    <li><b>03</b>Step to a wide ball. Do not reach with a locked knee.</li>
+    <li><b>04</b>Rate the pain the next morning.</li>
+    <li><b>05</b>Do the isometrics even on a play day.</li>
+    <li><b>06</b>Stop the session if the pain passes 3.</li>
   </ul>
 </div>
 
-<footer>
-  Built for a 26-year-old playing several times a week. Not medical advice. If it is unchanged in two weeks, get hands on it — a sports PT will settle the diagnosis in one visit.
-</footer>
+<h2><span class="tag ref">Reference</span>Stop these for 14 days</h2>
+<div class="card">
+  <ul class="flat">
+    <li><b>01</b>Standing with the knee locked straight.</li>
+    <li><b>02</b>Leg extensions in the gym.</li>
+    <li><b>03</b>Deep lunges that push the knee straight.</li>
+    <li><b>04</b>Stretching the knee straight to loosen it.</li>
+    <li><b>05</b>Long sitting with the knee folded tight.</li>
+    <li><b>06</b>Kneeling on the front of the knee.</li>
+  </ul>
+</div>
+
+<h2><span class="tag ref">Reference</span>Timeline</h2>
+<div class="card">
+  <table>
+    <tr><th>When</th><th>What changes</th><th>What to expect</th></tr>
+    <tr><td class="n">Week 1</td><td>Daily isometrics. Strap for play.</td><td>Less pain by day 7</td></tr>
+    <tr><td class="n">Week 2</td><td>Add step-downs if pain-free.</td><td>Comfortable in daily activity</td></tr>
+    <tr><td class="n">Week 3 to 4</td><td>Add split squats and step-ups.</td><td>Full play without ache</td></tr>
+    <tr><td class="n">Week 6</td><td>Two strength sessions each week. Permanent.</td><td>Lower risk of return</td></tr>
+  </table>
+  <p class="note">The pad has a poor blood supply in the centre. Healing is slow. Expect 4 to 6 weeks for full comfort. A fast return means the load was light, not that the pad healed.</p>
+</div>
+
+<h2><span class="tag">How to</span>Keep the log</h2>
+<div class="log" id="log"></div>
+<p class="note">Rate the pain on the morning after play. Two mornings in a row that get worse means cut the volume.</p>
+
+<h2><span class="tag ref">Reference</span>Stop and get help</h2>
+<div class="flag">
+  <b>Red flags</b>
+  The knee locks and will not straighten. The knee gives way. It swells badly within a few hours. Pain wakes you at night. You cannot put weight on it. Nothing has changed after 2 weeks.
+</div>
+
+<h2><span class="tag exp">Explanation</span>What the injury is</h2>
+<div class="card">
+  <p>A pad of fat sits behind the kneecap. It fills the gap between the kneecap, the tendon and the thigh bone. The pad has many nerve endings. It does no work, but it hurts when it is squeezed.</p>
+  <p>The gap gets smaller when the knee locks straight. One squeeze does no damage. Thousands of squeezes cause swelling. A swollen pad takes more space. Then it is squeezed more easily. That is the loop.</p>
+  <p>A low volley and a wide lunge bend the knee deep. The push back up straightens it. Each push squeezes the pad. A session does this hundreds of times.</p>
+</div>
+
+<h2><span class="tag exp">Explanation</span>Sources</h2>
+<div class="card">
+  <ul class="flat">
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK589637" target="_blank" rel="noopener">Hoffa pad impingement syndrome</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445162" target="_blank" rel="noopener">Infrapatellar straps and tendon strain</a></li>
+    <li><a href="https://bjsm.bmj.com/content/56/9/521" target="_blank" rel="noopener">Joint force by activity</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5095937" target="_blank" rel="noopener">Kneecap joint biomechanics</a></li>
+    <li><a href="https://www.jospt.org/doi/10.2519/jospt.2019.0302" target="_blank" rel="noopener">Clinical practice guideline</a></li>
+    <li><a href="https://pocketphysio.app/conditions/fat-pad-impingement/" target="_blank" rel="noopener">Fat pad rehabilitation program</a></li>
+  </ul>
+</div>
+
+<footer>This plan is not medical advice. If the knee is not better in 2 weeks, see a sports physiotherapist.</footer>
 
 </div>
 
 <script>
 (function(){
-  var only = new Date(2026,11,2);
-  var key = function(k){
-    var d = new Date();
-    return 'knee:' + d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate() + ':' + k;
-  };
+  var key=function(k){var d=new Date();return 'knee:'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+':'+k};
   document.querySelectorAll('.check').forEach(function(el){
-    var k = el.getAttribute('data-k');
-    if (localStorage.getItem(key(k)) === '1') el.classList.add('done');
-    el.addEventListener('click', function(){
-      var on = el.classList.toggle('done');
-      localStorage.setItem(key(k), on ? '1' : '0');
+    var k=el.getAttribute('data-k');
+    if(localStorage.getItem(key(k))==='1')el.classList.add('done');
+    el.addEventListener('click',function(){
+      var on=el.classList.toggle('done');
+      localStorage.setItem(key(k),on?'1':'0');
     });
   });
-  var log = document.getElementById('log');
-  var d = new Date();
-  for (var i = 0; i < 14; i++){
-    var day = new Date(d.getTime() + i*86400000);
-    var cell = document.createElement('div');
-    cell.className = 'day';
-    var wk = ['S','M','T','W','T','F','S'][day.getDay()];
-    cell.innerHTML = '<b>' + day.getDate() + '</b>' + wk;
-    var inp = document.createElement('input');
-    inp.type = 'text';
-    inp.inputMode = 'numeric';
-    inp.maxLength = 2;
-    inp.placeholder = '–';
-    var k = 'knee:log:' + day.getFullYear() + '-' + (day.getMonth()+1) + '-' + day.getDate();
-    inp.value = localStorage.getItem(k) || '';
-    inp.addEventListener('input', function(){
-      var v = this.value.replace(/[^0-9]/g,'').slice(0,2);
-      this.value = v;
-      localStorage.setItem(k, v);
+  var log=document.getElementById('log'),d=new Date();
+  for(var i=0;i<14;i++){
+    var day=new Date(d.getTime()+i*86400000),cell=document.createElement('div');
+    cell.className='day';
+    cell.innerHTML='<b>'+day.getDate()+'</b>'+['S','M','T','W','T','F','S'][day.getDay()];
+    var inp=document.createElement('input');
+    inp.type='text';inp.inputMode='numeric';inp.maxLength=2;inp.placeholder='-';
+    var k='knee:log:'+day.getFullYear()+'-'+(day.getMonth()+1)+'-'+day.getDate();
+    inp.value=localStorage.getItem(k)||'';
+    inp.addEventListener('input',function(){
+      var v=this.value.replace(/[^0-9]/g,'').slice(0,2);
+      this.value=v;localStorage.setItem(k,v);
     });
-    cell.appendChild(inp);
-    log.appendChild(cell);
+    cell.appendChild(inp);log.appendChild(cell);
   }
 })();
 </script>
