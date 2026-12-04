@@ -1,5 +1,7 @@
 # Hip + Knee Recovery Program — 8-Week Blocked Progression
 
+> **Revision note.** Rewritten glute-first after reading recovery accounts in r/KneeInjuries. Four independent posters described the same failure: quad-dominant PT that plateaued at eight weeks, then months of no progress, until glute activation was added. Block 1 now opens with activation before any loading, hip thrust is the anchor lift in blocks 2 and 3, and the timeline is stated in months rather than weeks. Sources and quotes are on the site under "Why the glute, in every account."
+
 Format modeled on Jim Stoppani's *Shortcut to Size*: four-week mesocycles, each with its own rep scheme and intensity, exercise templates you fill in, a load-and-rep table, and a clear rule for when you move to the next block. The difference is that this one starts from tissue irritation and a measured asymmetry, so weeks 1 to 2 are dose control, not volume.
 
 **Scope.** Left Hoffa fat pad impingement (pinch under the kneecap at end-range straightening) on a background of left hip range loss after an old ski fall, with a measured left:right quad strength deficit around 50 percent. Pickleball is the aggravating sport.
